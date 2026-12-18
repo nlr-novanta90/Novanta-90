@@ -8,17 +8,15 @@
     :root {
       --sage: #8da399;
       --sage-dark: #5f756b;
-      --sage-soft: rgba(141, 163, 153, 0.2);
-      --sand: #f3efe8;
-      --sand-2: #e7e1d6;
+      --sage-soft: rgba(141, 163, 153, 0.24);
       --ink: #1f2925;
-      --muted: #5c6963;
-      --glass: rgba(255, 255, 255, 0.76);
-      --glass-strong: rgba(255, 255, 255, 0.9);
+      --muted: #4f5d57;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.86);
       --border: rgba(255, 255, 255, 0.78);
-      --line: rgba(31, 41, 37, 0.12);
-      --done-bg: rgba(187, 231, 202, 0.88);
-      --done-border: rgba(22, 163, 74, 0.38);
+      --line: rgba(31, 41, 37, 0.14);
+      --done-bg: rgba(187, 231, 202, 0.86);
+      --done-border: rgba(22, 163, 74, 0.42);
       --done-text: #14532d;
       --high-bg: rgba(254, 226, 226, 0.95);
       --high-text: #991b1b;
@@ -27,8 +25,8 @@
       --low-bg: rgba(220, 252, 231, 0.95);
       --low-text: #166534;
       --danger: #b91c1c;
-      --shadow-float: 0 10px 26px rgba(31, 41, 37, 0.08), 0 2px 5px rgba(31, 41, 37, 0.04);
-      --shadow-hover: 0 14px 32px rgba(31, 41, 37, 0.13), 0 4px 10px rgba(31, 41, 37, 0.06);
+      --shadow-float: 0 12px 30px rgba(20, 28, 24, 0.16), 0 2px 6px rgba(20, 28, 24, 0.08);
+      --shadow-hover: 0 16px 36px rgba(20, 28, 24, 0.22), 0 4px 12px rgba(20, 28, 24, 0.1);
     }
 
     * {
@@ -37,16 +35,34 @@
     }
 
     body {
+      position: relative;
       margin: 0;
       min-height: 100vh;
       color: var(--ink);
       padding: 20px 14px 48px;
+      background-color: #e7e1d6;
+      overflow-x: hidden;
+    }
+
+    /* Slightly blurred photo background + soft readability veil */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -24px;
+      z-index: -2;
+      background: url("background.jpg") center / cover no-repeat;
+      filter: blur(7px) saturate(1.04);
+      transform: scale(1.04);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
       background:
-        radial-gradient(circle at 12% 10%, rgba(141, 163, 153, 0.42), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(214, 199, 174, 0.52), transparent 46%),
-        radial-gradient(circle at 50% 95%, rgba(141, 163, 153, 0.28), transparent 52%),
-        linear-gradient(160deg, var(--sand) 0%, var(--sand-2) 100%);
-      background-attachment: fixed;
+        linear-gradient(180deg, rgba(243, 239, 232, 0.46) 0%, rgba(231, 225, 214, 0.56) 100%);
+      pointer-events: none;
     }
 
     .container {
@@ -55,7 +71,7 @@
     }
 
     .error-banner {
-      background: #fee2e2;
+      background: rgba(254, 226, 226, 0.95);
       color: #991b1b;
       border: 1px solid #fca5a5;
       border-radius: 12px;
@@ -75,6 +91,8 @@
       margin-bottom: 14px;
       border-radius: 18px;
       background: var(--glass-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-float);
     }
@@ -97,6 +115,7 @@
       font-size: 0.78rem;
       letter-spacing: 0.04em;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(31, 41, 37, 0.18);
     }
 
     .brand-title {
@@ -123,7 +142,7 @@
     }
 
     .tab-btn {
-      background: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.72);
       color: var(--ink);
       border: 1px solid var(--line);
       padding: 8px 13px;
@@ -141,6 +160,8 @@
 
     .glass-panel {
       background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
@@ -179,7 +200,7 @@
       padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--ink);
       font-size: 0.88rem;
     }
@@ -193,7 +214,7 @@
     }
 
     .btn-secondary {
-      background: rgba(31, 41, 37, 0.12);
+      background: rgba(31, 41, 37, 0.14);
       color: var(--ink);
     }
 
@@ -204,9 +225,9 @@
     }
 
     .btn-delete {
-      background: rgba(185, 28, 28, 0.12);
+      background: rgba(185, 28, 28, 0.14);
       color: var(--danger);
-      border: 1px solid rgba(185, 28, 28, 0.25);
+      border: 1px solid rgba(185, 28, 28, 0.28);
       padding: 6px 10px;
       font-size: 0.82rem;
     }
@@ -230,7 +251,7 @@
     .mini-stat.high {
       background: var(--high-bg);
       color: var(--high-text);
-      border-color: rgba(153, 27, 27, 0.2);
+      border-color: rgba(153, 27, 27, 0.22);
     }
 
     .task-list {
@@ -266,9 +287,11 @@
     .task-row {
       padding: 9px 14px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 5px 14px rgba(31, 41, 37, 0.06);
+      box-shadow: 0 6px 16px rgba(20, 28, 24, 0.1);
       transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
 
@@ -337,7 +360,7 @@
       padding: 5px 8px;
       font-size: 0.82rem;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
     }
 
     .row-timestamps {
@@ -382,7 +405,7 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 6px 16px rgba(31, 41, 37, 0.06);
+      box-shadow: 0 6px 16px rgba(20, 28, 24, 0.1);
       cursor: pointer;
     }
 
