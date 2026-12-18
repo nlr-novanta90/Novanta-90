@@ -3,26 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Task Board</title>
+  <title>NOVANTA 90 — Worklist Real estate</title>
   <style>
     :root {
-      --bg: #f4f6f8;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --high-bg: #fee2e2;
+      --sage: #8da399;
+      --sage-dark: #5f756b;
+      --sage-soft: rgba(141, 163, 153, 0.18);
+      --sand: #f3efe8;
+      --sand-2: #e7e1d6;
+      --ink: #1f2925;
+      --muted: #5c6963;
+      --glass: rgba(255, 255, 255, 0.68);
+      --glass-strong: rgba(255, 255, 255, 0.84);
+      --border: rgba(255, 255, 255, 0.65);
+      --line: rgba(31, 41, 37, 0.1);
+      --done-bg: rgba(187, 231, 202, 0.78);
+      --done-border: rgba(22, 163, 74, 0.35);
+      --done-text: #14532d;
+      --high-bg: rgba(254, 226, 226, 0.9);
       --high-text: #991b1b;
-      --med-bg: #fef3c7;
+      --med-bg: rgba(254, 243, 199, 0.92);
       --med-text: #92400e;
-      --low-bg: #dcfce7;
+      --low-bg: rgba(220, 252, 231, 0.92);
       --low-text: #166534;
+      --danger: #b91c1c;
+      --shadow-float: 0 14px 34px rgba(31, 41, 37, 0.08), 0 2px 6px rgba(31, 41, 37, 0.04);
+      --shadow-hover: 0 22px 44px rgba(31, 41, 37, 0.13), 0 6px 14px rgba(31, 41, 37, 0.06);
     }
 
     * {
@@ -31,14 +37,20 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
       margin: 0;
-      padding: 24px 16px;
+      min-height: 100vh;
+      color: var(--ink);
+      padding: 28px 18px 56px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(141, 163, 153, 0.42), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(214, 199, 174, 0.52), transparent 46%),
+        radial-gradient(circle at 50% 95%, rgba(141, 163, 153, 0.28), transparent 52%),
+        linear-gradient(160deg, var(--sand) 0%, var(--sand-2) 100%);
+      background-attachment: fixed;
     }
 
     .container {
-      max-width: 1020px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -47,18 +59,53 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 18px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      border-radius: 22px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float);
     }
 
-    h1 {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 500;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 20px rgba(95, 117, 107, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
       margin: 0;
-      font-size: 1.75rem;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.08;
     }
 
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.2rem;
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .tabs {
@@ -68,28 +115,49 @@
     }
 
     .tab-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 10px 15px;
+      border-radius: 999px;
       font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.9);
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: var(--sage-dark);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--sage-dark);
+      box-shadow: 0 8px 18px rgba(95, 117, 107, 0.28);
     }
 
-    .card {
-      background: var(--card);
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-float);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
     }
 
     .toolbar {
@@ -98,7 +166,7 @@
       gap: 12px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .toolbar-left {
@@ -109,75 +177,243 @@
       flex: 1;
     }
 
+    input, select, button {
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid rgba(95, 117, 107, 0.35);
+      border-color: var(--sage-dark);
+    }
+
+    button {
+      background: var(--sage-dark);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-secondary {
+      background: rgba(31, 41, 37, 0.1);
+      color: var(--ink);
+    }
+
+    .btn-approve {
+      background: #15803d;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+    }
+
+    .btn-delete {
+      background: rgba(185, 28, 28, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(185, 28, 28, 0.25);
+      padding: 7px 11px;
+      font-size: 0.84rem;
+    }
+
     .mini-stats {
       display: flex;
-      gap: 10px;
-      font-size: 0.85rem;
-      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .mini-stat {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
       border-radius: 999px;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     .mini-stat.high {
       background: var(--high-bg);
       color: var(--high-text);
-      border-color: #fecaca;
+      border-color: rgba(153, 27, 27, 0.2);
     }
 
-    input, select, button {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.94rem;
+    /* Floating Glass Task Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
     }
 
-    button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
+    .task-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow-float);
+      transform: translateY(0);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .task-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .task-card.done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+    }
+
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-check-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .task-check-title input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: #15803d;
       cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .task-card.done .task-title {
+      text-decoration: line-through;
+      color: var(--done-text);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .prio-High { background: var(--high-bg); color: var(--high-text); }
+    .prio-Medium { background: var(--med-bg); color: var(--med-text); }
+    .prio-Low { background: var(--low-bg); color: var(--low-text); }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
       font-weight: 600;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      width: fit-content;
     }
 
-    button:hover {
-      background: var(--primary-hover);
+    .assignee-row label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
 
-    .btn-secondary {
-      background: #e5e7eb;
-      color: var(--text);
+    .assignee-row input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.78);
     }
 
-    .btn-secondary:hover {
-      background: #d1d5db;
+    .timestamps {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: grid;
+      gap: 3px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
-    .btn-approve {
-      background: var(--success);
-      padding: 6px 10px;
-      font-size: 0.84rem;
+    .task-card.done .timestamps {
+      color: var(--done-text);
+      border-top-color: rgba(22, 163, 74, 0.25);
     }
 
-    .btn-approve:hover {
-      background: #15803d;
+    /* Locations tab */
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
     }
 
-    .btn-delete {
-      background: transparent;
-      color: var(--danger);
-      border: 1px solid #fecaca;
-      padding: 6px 10px;
-      font-size: 0.84rem;
+    .loc-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: var(--shadow-float);
+      cursor: pointer;
+      transition: transform 0.2s ease;
     }
 
-    .btn-delete:hover {
-      background: var(--danger-bg);
+    .loc-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .loc-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    /* Forms & Admin tables */
+    .grid-form {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 1fr 1.1fr auto;
+      gap: 10px;
+    }
+
+    .suggest-form {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 1fr 1.1fr auto;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-form, .suggest-form {
+        grid-template-columns: 1fr;
+      }
     }
 
     .table-wrap {
@@ -187,68 +423,37 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 640px;
+      min-width: 720px;
     }
 
     th, td {
       text-align: left;
       padding: 11px 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
       vertical-align: middle;
     }
 
     th {
-      color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    tr.done td.task-title {
-      text-decoration: line-through;
+      letter-spacing: 0.05em;
       color: var(--muted);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+    tr.done-row {
+      background: var(--done-bg);
     }
-
-    .prio-High { background: var(--high-bg); color: var(--high-text); }
-    .prio-Medium { background: var(--med-bg); color: var(--med-text); }
-    .prio-Low { background: var(--low-bg); color: var(--low-text); }
 
     .inline-input {
       width: 100%;
-      max-width: 190px;
-      padding: 6px 8px;
-      font-size: 0.88rem;
+      max-width: 180px;
+      padding: 6px 9px;
+      font-size: 0.86rem;
     }
 
     .inline-select {
-      padding: 6px 8px;
-      font-size: 0.88rem;
-    }
-
-    .grid-form {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1.2fr auto;
-      gap: 10px;
-    }
-
-    .suggest-form {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1.2fr auto;
-      gap: 10px;
-    }
-
-    @media (max-width: 720px) {
-      .grid-form, .suggest-form {
-        grid-template-columns: 1fr;
-      }
+      padding: 6px 9px;
+      font-size: 0.86rem;
     }
 
     .actions {
@@ -257,54 +462,47 @@
       flex-wrap: wrap;
     }
 
-    .error {
-      color: var(--danger);
+    .msg {
+      margin-top: 10px;
       font-size: 0.9rem;
-      margin-top: 8px;
+      font-weight: 600;
     }
 
-    .notice {
-      color: var(--success-bg);
-      background: #14532d;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      margin-bottom: 12px;
-      display: none;
-    }
-
+    .error { color: var(--danger); }
+    .success { color: #15803d; }
     .empty {
       text-align: center;
       color: var(--muted);
-      padding: 20px 0;
+      padding: 26px 0;
     }
-
-    .hidden {
-      display: none;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>Task Board</h1>
-      <div class="tabs" role="tablist">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">N90</div>
+        <div>
+          <h1 class="brand-title">NOVANTA 90</h1>
+          <p class="brand-sub">Worklist Real estate</p>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="tasks" type="button">Tasks</button>
+        <button class="tab-btn" data-tab="locations" type="button">Locations</button>
         <button class="tab-btn" data-tab="suggestions" type="button">Suggest a Task</button>
         <button class="tab-btn" data-tab="admin" type="button">Admin Panel</button>
-      </div>
-    </div>
+      </nav>
+    </header>
 
     <!-- TASKS TAB -->
-    <section id="tab-tasks" class="card">
+    <section id="tab-tasks" class="glass-panel">
       <div class="toolbar">
         <div class="toolbar-left">
-          <input type="search" id="searchInput" placeholder="Search all tasks..." style="min-width: 220px; flex: 1; max-width: 340px;" />
+          <input type="search" id="searchInput" placeholder="Search task, assignee..." style="min-width: 190px; flex: 1; max-width: 260px;" />
+          <input type="search" id="locationSearchInput" placeholder="Search by location..." style="min-width: 170px; max-width: 220px;" />
           <select id="statusFilter">
             <option value="all">All tasks</option>
             <option value="open">Open only</option>
@@ -317,61 +515,63 @@
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Done</th>
-              <th>Task</th>
-              <th>Priority</th>
-              <th>Done by / Assignee</th>
-            </tr>
-          </thead>
-          <tbody id="publicTaskList"></tbody>
-        </table>
-        <div id="publicEmpty" class="empty hidden">No tasks match your search or filter.</div>
+      <div id="publicTaskCards" class="cards-grid"></div>
+      <div id="publicEmpty" class="empty hidden">No tasks match your search or filter.</div>
+    </section>
+
+    <!-- LOCATIONS TAB -->
+    <section id="tab-locations" class="glass-panel hidden">
+      <div class="toolbar">
+        <div>
+          <h2 style="margin: 0;">Locations</h2>
+          <p class="muted" style="margin: 4px 0 0;">Click a location to filter tasks for that place.</p>
+        </div>
+        <input type="search" id="locationsTabSearch" placeholder="Filter locations..." />
       </div>
+      <div id="locationsGrid" class="locations-grid"></div>
     </section>
 
     <!-- SUGGESTIONS TAB -->
-    <section id="tab-suggestions" class="card hidden">
+    <section id="tab-suggestions" class="glass-panel hidden">
       <h2>Suggest a Task</h2>
       <p class="muted" style="margin-top: 0;">
-        Submit a task idea for the admin to review. "Suggested by" records who submitted it, not who is assigned to do it.
+        Submit a task idea including the location. "Suggested by" records who submitted it, not who is assigned to do it.
       </p>
       <form id="suggestionForm" class="suggest-form">
         <input type="text" id="sugTitle" placeholder="Which task do you suggest?" required />
+        <input type="text" id="sugLocation" list="locationSuggestions" placeholder="Location (e.g. Il Casale)" required />
         <select id="sugPriority">
           <option value="High">Priority: High</option>
           <option value="Medium" selected>Priority: Medium</option>
           <option value="Low">Priority: Low</option>
         </select>
         <input type="text" id="sugBy" placeholder="Suggested by (your name)" required />
-        <button type="submit">Submit Suggestion</button>
+        <button type="submit">Submit</button>
       </form>
-      <div id="sugMessage" class="error" style="color: var(--success); display: none;"></div>
+      <div id="sugMessage" class="msg success hidden"></div>
     </section>
 
     <!-- ADMIN TAB -->
     <section id="tab-admin" class="hidden">
-      <div id="adminLoginCard" class="card">
+      <div id="adminLoginCard" class="glass-panel">
         <h2>Admin Login</h2>
-        <p class="muted" style="margin-top: 0;">Enter the admin password to manage tasks and review suggestions.</p>
+        <p class="muted" style="margin-top: 0;">Enter the admin password to add, edit, delete tasks, and review suggestions.</p>
         <form id="adminLoginForm" style="display: flex; gap: 10px; flex-wrap: wrap;">
           <input type="password" id="adminPasswordInput" placeholder="Admin password" required />
           <button type="submit">Unlock Admin Panel</button>
         </form>
-        <div id="adminError" class="error hidden">Incorrect password.</div>
+        <div id="adminError" class="msg error hidden">Incorrect password.</div>
       </div>
 
       <div id="adminContent" class="hidden">
-        <div class="card">
+        <div class="glass-panel">
           <div class="toolbar">
             <h2 style="margin: 0;">Add New Task</h2>
             <button type="button" class="btn-secondary" id="lockAdminBtn">Lock Admin</button>
           </div>
           <form id="adminAddForm" class="grid-form">
             <input type="text" id="adminTaskTitle" placeholder="Task title" required />
+            <input type="text" id="adminTaskLocation" list="locationSuggestions" placeholder="Location" required />
             <select id="adminTaskPriority">
               <option value="High">Priority: High</option>
               <option value="Medium" selected>Priority: Medium</option>
@@ -382,16 +582,17 @@
           </form>
         </div>
 
-        <div class="card">
+        <div class="glass-panel">
           <h2>Pending Suggestions</h2>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Task</th>
+                  <th>Location</th>
                   <th>Priority</th>
                   <th>Suggested by</th>
-                  <th>Assign to (optional)</th>
+                  <th>Assign to</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -401,7 +602,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="glass-panel">
           <h2>Manage All Tasks</h2>
           <div class="table-wrap">
             <table>
@@ -409,8 +610,10 @@
                 <tr>
                   <th>Done</th>
                   <th>Task</th>
+                  <th>Location</th>
                   <th>Priority</th>
                   <th>Done by / Assignee</th>
+                  <th>Timestamps</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -421,20 +624,59 @@
         </div>
       </div>
     </section>
+
+    <datalist id="locationSuggestions"></datalist>
   </div>
 
   <script>
     const ADMIN_PASSWORD = 'NLRE90';
-    const TASKS_KEY = 'github_taskboard_tasks_v2';
-    const SUGGESTIONS_KEY = 'github_taskboard_suggestions_v2';
-    const ADMIN_AUTH_KEY = 'github_taskboard_admin_auth_v2';
+    const TASKS_KEY = 'novanta90_worklist_tasks_v1';
+    const SUGGESTIONS_KEY = 'novanta90_worklist_suggestions_v1';
+    const ADMIN_AUTH_KEY = 'novanta90_worklist_admin_auth_v1';
 
     const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
 
+    function nowStamp() {
+      return new Date().toLocaleString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
     let tasks = JSON.parse(localStorage.getItem(TASKS_KEY)) || [
-      { id: 1, title: 'Set up GitHub Pages repository', priority: 'High', assignee: 'Alex', done: false },
-      { id: 2, title: 'Review incoming suggestions', priority: 'Medium', assignee: '', done: false },
-      { id: 3, title: 'Publish initial task list', priority: 'Low', assignee: 'Sam', done: true }
+      {
+        id: 1,
+        title: 'Inspect roof drainage & shutters',
+        location: 'Castello di Gello',
+        priority: 'High',
+        assignee: 'Marco',
+        done: false,
+        createdAt: '18 Dec 2026, 09:15',
+        completedAt: null
+      },
+      {
+        id: 2,
+        title: 'Prepare terrace staging photos',
+        location: 'Il Casale',
+        priority: 'Medium',
+        assignee: 'Elena',
+        done: false,
+        createdAt: '18 Dec 2026, 10:40',
+        completedAt: null
+      },
+      {
+        id: 3,
+        title: 'Verify boundary survey documents',
+        location: 'The Orchard',
+        priority: 'Low',
+        assignee: 'Luca',
+        done: true,
+        createdAt: '16 Dec 2026, 14:05',
+        completedAt: '17 Dec 2026, 16:30'
+      }
     ];
 
     let suggestions = JSON.parse(localStorage.getItem(SUGGESTIONS_KEY)) || [];
@@ -460,12 +702,19 @@
       });
     }
 
+    function syncLocationDatalist() {
+      const locs = [...new Set(tasks.map(t => (t.location || '').trim()).filter(Boolean))].sort();
+      document.getElementById('locationSuggestions').innerHTML =
+        locs.map(loc => `<option value="${escapeHtml(loc)}"></option>`).join('');
+    }
+
     // Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const tab = btn.dataset.tab;
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
         document.getElementById('tab-tasks').classList.toggle('hidden', tab !== 'tasks');
+        document.getElementById('tab-locations').classList.toggle('hidden', tab !== 'locations');
         document.getElementById('tab-suggestions').classList.toggle('hidden', tab !== 'suggestions');
         document.getElementById('tab-admin').classList.toggle('hidden', tab !== 'admin');
         renderAll();
@@ -474,51 +723,106 @@
 
     function renderStats() {
       const total = tasks.length;
-      const highCount = tasks.filter(t => t.priority === 'High' && !t.done).length;
+      const highOpen = tasks.filter(t => t.priority === 'High' && !t.done).length;
       document.getElementById('totalTasksStat').textContent = `${total} ${total === 1 ? 'task' : 'tasks'}`;
-      document.getElementById('highPrioStat').textContent = `${highCount} high priority`;
+      document.getElementById('highPrioStat').textContent = `${highOpen} high priority`;
     }
 
     function renderPublicTasks() {
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const locQuery = document.getElementById('locationSearchInput').value.trim().toLowerCase();
       const status = document.getElementById('statusFilter').value;
 
       const filtered = getSortedTasks().filter(task => {
         if (status === 'open' && task.done) return false;
         if (status === 'done' && !task.done) return false;
+        const loc = (task.location || '').toLowerCase();
+        if (locQuery && !loc.includes(locQuery)) return false;
         if (!query) return true;
         return (
           task.title.toLowerCase().includes(query) ||
+          loc.includes(query) ||
           task.priority.toLowerCase().includes(query) ||
           (task.assignee || '').toLowerCase().includes(query)
         );
       });
 
-      const tbody = document.getElementById('publicTaskList');
+      const grid = document.getElementById('publicTaskCards');
       const empty = document.getElementById('publicEmpty');
-      tbody.innerHTML = '';
+      grid.innerHTML = '';
       empty.classList.toggle('hidden', filtered.length > 0);
 
       filtered.forEach(task => {
-        const tr = document.createElement('tr');
-        if (task.done) tr.classList.add('done');
-        tr.innerHTML = `
-          <td>
-            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" aria-label="Mark task done" />
-          </td>
-          <td class="task-title">${escapeHtml(task.title)}</td>
-          <td><span class="badge prio-${escapeHtml(task.priority)}">${escapeHtml(task.priority)}</span></td>
-          <td>
+        const card = document.createElement('article');
+        card.className = `task-card${task.done ? ' done' : ''}`;
+        card.innerHTML = `
+          <div>
+            <div class="task-top">
+              <div class="task-check-title">
+                <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" aria-label="Mark task done" />
+                <div class="task-title">${escapeHtml(task.title)}</div>
+              </div>
+              <span class="badge prio-${escapeHtml(task.priority)}">${escapeHtml(task.priority)}</span>
+            </div>
+            <div style="margin-top: 10px;">
+              <span class="location-pill">📍 ${escapeHtml(task.location || 'Unspecified')}</span>
+            </div>
+          </div>
+
+          <div class="assignee-row">
+            <label for="assignee-${task.id}">Done by / Assignee</label>
             <input
+              id="assignee-${task.id}"
               type="text"
-              class="inline-input"
               value="${escapeHtml(task.assignee)}"
               placeholder="Who did / is doing it?"
               onchange="updateAssignee(${task.id}, this.value)"
             />
-          </td>
+          </div>
+
+          <div class="timestamps">
+            <div>Added: ${escapeHtml(task.createdAt || '—')}</div>
+            <div>Completed: ${task.done ? escapeHtml(task.completedAt || '—') : 'Open'}</div>
+          </div>
         `;
-        tbody.appendChild(tr);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderLocationsTab() {
+      const filter = document.getElementById('locationsTabSearch').value.trim().toLowerCase();
+      const map = new Map();
+
+      tasks.forEach(t => {
+        const loc = (t.location || 'Unspecified').trim();
+        if (!map.has(loc)) map.set(loc, { total: 0, open: 0, done: 0 });
+        const entry = map.get(loc);
+        entry.total += 1;
+        if (t.done) entry.done += 1;
+        else entry.open += 1;
+      });
+
+      const entries = [...map.entries()]
+        .filter(([loc]) => !filter || loc.toLowerCase().includes(filter))
+        .sort((a, b) => a[0].localeCompare(b[0]));
+
+      const grid = document.getElementById('locationsGrid');
+      grid.innerHTML = entries.length
+        ? ''
+        : '<div class="empty">No matching locations.</div>';
+
+      entries.forEach(([loc, info]) => {
+        const card = document.createElement('div');
+        card.className = 'loc-card';
+        card.innerHTML = `
+          <div class="loc-name">📍 ${escapeHtml(loc)}</div>
+          <div class="muted">${info.open} open · ${info.done} completed · ${info.total} total</div>
+        `;
+        card.addEventListener('click', () => {
+          document.getElementById('locationSearchInput').value = loc;
+          document.querySelector('[data-tab="tasks"]').click();
+        });
+        grid.appendChild(card);
       });
     }
 
@@ -527,7 +831,6 @@
       document.getElementById('adminContent').classList.toggle('hidden', !isAdminUnlocked);
       if (!isAdminUnlocked) return;
 
-      // Suggestions
       const sugBody = document.getElementById('suggestionList');
       const sugEmpty = document.getElementById('suggestionsEmpty');
       sugBody.innerHTML = '';
@@ -536,9 +839,8 @@
       suggestions.forEach(sug => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td>
-            <input type="text" class="inline-input" style="max-width: 240px;" id="sug-title-${sug.id}" value="${escapeHtml(sug.title)}" />
-          </td>
+          <td><input type="text" class="inline-input" id="sug-title-${sug.id}" value="${escapeHtml(sug.title)}" /></td>
+          <td><input type="text" class="inline-input" id="sug-loc-${sug.id}" value="${escapeHtml(sug.location || '')}" /></td>
           <td>
             <select class="inline-select" id="sug-prio-${sug.id}">
               <option value="High" ${sug.priority === 'High' ? 'selected' : ''}>High</option>
@@ -547,12 +849,10 @@
             </select>
           </td>
           <td>${escapeHtml(sug.suggestedBy)}</td>
-          <td>
-            <input type="text" class="inline-input" id="sug-assign-${sug.id}" placeholder="Optional assignee" />
-          </td>
+          <td><input type="text" class="inline-input" id="sug-assign-${sug.id}" placeholder="Optional" /></td>
           <td>
             <div class="actions">
-              <button type="button" class="btn-approve" onclick="approveSuggestion(${sug.id})">Approve & Add</button>
+              <button type="button" class="btn-approve" onclick="approveSuggestion(${sug.id})">Approve</button>
               <button type="button" class="btn-delete" onclick="rejectSuggestion(${sug.id})">Reject</button>
             </div>
           </td>
@@ -560,7 +860,6 @@
         sugBody.appendChild(tr);
       });
 
-      // All tasks in admin
       const adminBody = document.getElementById('adminTaskList');
       const adminEmpty = document.getElementById('adminTasksEmpty');
       const sorted = getSortedTasks();
@@ -569,14 +868,11 @@
 
       sorted.forEach(task => {
         const tr = document.createElement('tr');
-        if (task.done) tr.classList.add('done');
+        if (task.done) tr.classList.add('done-row');
         tr.innerHTML = `
-          <td>
-            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" />
-          </td>
-          <td>
-            <input type="text" class="inline-input" style="max-width: 240px;" value="${escapeHtml(task.title)}" onchange="updateTaskField(${task.id}, 'title', this.value)" />
-          </td>
+          <td><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" /></td>
+          <td><input type="text" class="inline-input" value="${escapeHtml(task.title)}" onchange="updateTaskField(${task.id}, 'title', this.value)" /></td>
+          <td><input type="text" class="inline-input" value="${escapeHtml(task.location || '')}" onchange="updateTaskField(${task.id}, 'location', this.value)" /></td>
           <td>
             <select class="inline-select" onchange="updateTaskField(${task.id}, 'priority', this.value)">
               <option value="High" ${task.priority === 'High' ? 'selected' : ''}>High</option>
@@ -584,28 +880,30 @@
               <option value="Low" ${task.priority === 'Low' ? 'selected' : ''}>Low</option>
             </select>
           </td>
-          <td>
-            <input type="text" class="inline-input" value="${escapeHtml(task.assignee)}" placeholder="Assignee" onchange="updateAssignee(${task.id}, this.value)" />
+          <td><input type="text" class="inline-input" value="${escapeHtml(task.assignee)}" onchange="updateAssignee(${task.id}, this.value)" /></td>
+          <td class="muted" style="font-size: 0.78rem;">
+            <div>In: ${escapeHtml(task.createdAt || '—')}</div>
+            <div>Out: ${task.done ? escapeHtml(task.completedAt || '—') : '—'}</div>
           </td>
-          <td>
-            <button type="button" class="btn-delete" onclick="deleteTask(${task.id})">Delete</button>
-          </td>
+          <td><button type="button" class="btn-delete" onclick="deleteTask(${task.id})">Delete</button></td>
         `;
         adminBody.appendChild(tr);
       });
     }
 
     function renderAll() {
+      syncLocationDatalist();
       renderStats();
       renderPublicTasks();
+      renderLocationsTab();
       renderAdminState();
     }
 
-    // Public mutations
     function toggleDone(id) {
       const task = tasks.find(t => t.id === id);
       if (!task) return;
       task.done = !task.done;
+      task.completedAt = task.done ? nowStamp() : null;
       saveData();
       renderAll();
     }
@@ -618,31 +916,25 @@
       renderAll();
     }
 
-    // Suggestions submit
     document.getElementById('suggestionForm').addEventListener('submit', e => {
       e.preventDefault();
       const title = document.getElementById('sugTitle').value.trim();
+      const location = document.getElementById('sugLocation').value.trim();
       const priority = document.getElementById('sugPriority').value;
       const suggestedBy = document.getElementById('sugBy').value.trim();
-      if (!title || !suggestedBy) return;
+      if (!title || !location || !suggestedBy) return;
 
-      suggestions.unshift({
-        id: Date.now(),
-        title,
-        priority,
-        suggestedBy
-      });
+      suggestions.unshift({ id: Date.now(), title, location, priority, suggestedBy });
       saveData();
-
       e.target.reset();
+
       const msg = document.getElementById('sugMessage');
       msg.textContent = 'Suggestion submitted for admin review.';
-      msg.style.display = 'block';
-      setTimeout(() => { msg.style.display = 'none'; }, 3000);
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 3000);
       renderAdminState();
     });
 
-    // Admin auth
     document.getElementById('adminLoginForm').addEventListener('submit', e => {
       e.preventDefault();
       const input = document.getElementById('adminPasswordInput');
@@ -664,20 +956,23 @@
       renderAdminState();
     });
 
-    // Admin task management
     document.getElementById('adminAddForm').addEventListener('submit', e => {
       e.preventDefault();
       const title = document.getElementById('adminTaskTitle').value.trim();
+      const location = document.getElementById('adminTaskLocation').value.trim();
       const priority = document.getElementById('adminTaskPriority').value;
       const assignee = document.getElementById('adminTaskAssignee').value.trim();
-      if (!title) return;
+      if (!title || !location) return;
 
       tasks.unshift({
         id: Date.now(),
         title,
+        location,
         priority,
         assignee,
-        done: false
+        done: false,
+        createdAt: nowStamp(),
+        completedAt: null
       });
       saveData();
       e.target.reset();
@@ -687,7 +982,7 @@
     function updateTaskField(id, field, value) {
       const task = tasks.find(t => t.id === id);
       if (!task) return;
-      task[field] = field === 'title' ? value.trim() : value;
+      task[field] = field === 'priority' ? value : value.trim();
       saveData();
       renderAll();
     }
@@ -703,15 +998,19 @@
       if (!sug) return;
 
       const title = document.getElementById(`sug-title-${id}`).value.trim() || sug.title;
+      const location = document.getElementById(`sug-loc-${id}`).value.trim() || sug.location || 'Unspecified';
       const priority = document.getElementById(`sug-prio-${id}`).value;
       const assignee = document.getElementById(`sug-assign-${id}`).value.trim();
 
       tasks.unshift({
         id: Date.now(),
         title,
+        location,
         priority,
         assignee,
-        done: false
+        done: false,
+        createdAt: nowStamp(),
+        completedAt: null
       });
       suggestions = suggestions.filter(s => s.id !== id);
       saveData();
@@ -725,7 +1024,9 @@
     }
 
     document.getElementById('searchInput').addEventListener('input', renderPublicTasks);
+    document.getElementById('locationSearchInput').addEventListener('input', renderPublicTasks);
     document.getElementById('statusFilter').addEventListener('change', renderPublicTasks);
+    document.getElementById('locationsTabSearch').addEventListener('input', renderLocationsTab);
 
     renderAll();
   </script>
