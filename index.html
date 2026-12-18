@@ -13,11 +13,11 @@
       --sand-2: #e7e1d6;
       --ink: #1f2925;
       --muted: #5c6963;
-      --glass: rgba(255, 255, 255, 0.72);
-      --glass-strong: rgba(255, 255, 255, 0.88);
-      --border: rgba(255, 255, 255, 0.75);
-      --line: rgba(31, 41, 37, 0.12);
-      --done-bg: rgba(187, 231, 202, 0.85);
+      --glass: rgba(255, 255, 255, 0.68);
+      --glass-strong: rgba(255, 255, 255, 0.84);
+      --border: rgba(255, 255, 255, 0.72);
+      --line: rgba(31, 41, 37, 0.1);
+      --done-bg: rgba(187, 231, 202, 0.82);
       --done-border: rgba(22, 163, 74, 0.35);
       --done-text: #14532d;
       --high-bg: rgba(254, 226, 226, 0.92);
@@ -115,7 +115,7 @@
     }
 
     .tab-btn {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.55);
       color: var(--ink);
       border: 1px solid var(--line);
       padding: 8px 13px;
@@ -128,7 +128,7 @@
 
     .tab-btn:hover {
       transform: translateY(-1px);
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.9);
     }
 
     .tab-btn.active {
@@ -181,7 +181,7 @@
       padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.84);
       color: var(--ink);
       font-size: 0.88rem;
     }
@@ -206,7 +206,7 @@
     }
 
     .btn-secondary {
-      background: rgba(31, 41, 37, 0.12);
+      background: rgba(31, 41, 37, 0.1);
       color: var(--ink);
     }
 
@@ -217,7 +217,7 @@
     }
 
     .btn-delete {
-      background: rgba(185, 28, 28, 0.12);
+      background: rgba(185, 28, 28, 0.1);
       color: var(--danger);
       border: 1px solid rgba(185, 28, 28, 0.25);
       padding: 6px 10px;
@@ -231,7 +231,7 @@
     }
 
     .mini-stat {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.72);
       border: 1px solid var(--line);
       padding: 4px 10px;
       border-radius: 999px;
@@ -246,25 +246,19 @@
       border-color: rgba(153, 27, 27, 0.2);
     }
 
+    /* Compact Floating Glass List */
     .task-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      width: 100%;
     }
 
     .list-head,
     .task-row {
       display: grid;
-      grid-template-columns: 24px minmax(0, 1.5fr) minmax(0, 1fr) 82px minmax(0, 1fr) minmax(0, 1.35fr);
+      grid-template-columns: 26px minmax(170px, 1.5fr) 135px 84px 160px minmax(175px, 1fr);
       align-items: center;
       gap: 10px;
-      width: 100%;
-    }
-
-    .list-head > *,
-    .task-row > * {
-      min-width: 0;
     }
 
     .list-head {
@@ -276,13 +270,18 @@
       color: var(--muted);
     }
 
+    .list-head div:last-child {
+      text-align: left;
+      padding-left: 6px;
+    }
+
     .task-row {
       padding: 9px 14px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 5px 14px rgba(31, 41, 37, 0.06), 0 1px 3px rgba(31, 41, 37, 0.04);
       transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
@@ -309,7 +308,6 @@
       font-weight: 650;
       font-size: 0.91rem;
       line-height: 1.25;
-      overflow-wrap: anywhere;
     }
 
     .task-row.done .task-title {
@@ -347,12 +345,12 @@
     .prio-Medium { background: var(--med-bg); color: var(--med-text); }
     .prio-Low { background: var(--low-bg); color: var(--low-text); }
 
-    .assign-input {
+    .assignee-input {
       width: 100%;
       padding: 5px 8px;
       font-size: 0.82rem;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.85);
     }
 
     .row-timestamps {
@@ -360,8 +358,8 @@
       line-height: 1.35;
       color: var(--muted);
       text-align: left;
+      padding-left: 6px;
       white-space: normal;
-      overflow-wrap: anywhere;
     }
 
     .task-row.done .row-timestamps {
@@ -374,7 +372,7 @@
         grid-template-columns: 24px 1fr auto;
         grid-template-areas:
           "check title prio"
-          "loc loc assign"
+          "loc loc assignee"
           "time time time";
         gap: 6px 8px;
       }
@@ -382,10 +380,11 @@
       .task-title { grid-area: title; }
       .task-prio { grid-area: prio; }
       .task-loc { grid-area: loc; }
-      .task-assign { grid-area: assign; }
-      .row-timestamps { grid-area: time; text-align: left; }
+      .task-assignee { grid-area: assignee; }
+      .row-timestamps { grid-area: time; text-align: left; padding-left: 0; }
     }
 
+    /* Locations tab */
     .locations-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -395,8 +394,8 @@
     .loc-card {
       padding: 13px 15px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.76);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 6px 16px rgba(31, 41, 37, 0.06);
       cursor: pointer;
       transition: transform 0.16s ease;
@@ -412,6 +411,7 @@
       margin-bottom: 3px;
     }
 
+    /* Forms & Admin tables */
     .grid-form, .suggest-form {
       display: grid;
       grid-template-columns: 2fr 1.1fr 1fr 1.1fr auto;
@@ -506,10 +506,11 @@
       </nav>
     </header>
 
+    <!-- TASKS TAB -->
     <section id="tab-tasks" class="glass-panel">
       <div class="toolbar">
         <div class="toolbar-left">
-          <input type="search" id="searchInput" placeholder="Search task, assign..." style="min-width: 180px; flex: 1; max-width: 240px;" />
+          <input type="search" id="searchInput" placeholder="Search task, assignee..." style="min-width: 180px; flex: 1; max-width: 240px;" />
           <input type="search" id="locationSearchInput" placeholder="Search by location..." style="min-width: 160px; max-width: 200px;" />
           <select id="statusFilter">
             <option value="all">All tasks</option>
@@ -528,7 +529,7 @@
         <div>Task</div>
         <div>Location</div>
         <div>Priority</div>
-        <div>Assign</div>
+        <div>Done by / Assignee</div>
         <div>Added / Completed</div>
       </div>
 
@@ -536,6 +537,7 @@
       <div id="publicEmpty" class="empty hidden">No tasks match your search or filter.</div>
     </section>
 
+    <!-- LOCATIONS TAB -->
     <section id="tab-locations" class="glass-panel hidden">
       <div class="toolbar">
         <div>
@@ -547,6 +549,7 @@
       <div id="locationsGrid" class="locations-grid"></div>
     </section>
 
+    <!-- SUGGESTIONS TAB -->
     <section id="tab-suggestions" class="glass-panel hidden">
       <h2>Suggest a Task</h2>
       <p class="muted" style="margin-top: 0;">
@@ -566,6 +569,7 @@
       <div id="sugMessage" class="msg success hidden"></div>
     </section>
 
+    <!-- ADMIN TAB -->
     <section id="tab-admin" class="hidden">
       <div id="adminLoginCard" class="glass-panel">
         <h2>Admin Login</h2>
@@ -591,7 +595,7 @@
               <option value="Medium" selected>Priority: Medium</option>
               <option value="Low">Priority: Low</option>
             </select>
-            <input type="text" id="adminTaskAssign" placeholder="Assign to (optional)" />
+            <input type="text" id="adminTaskAssignee" placeholder="Assigned to (optional)" />
             <button type="submit">Add Task</button>
           </form>
         </div>
@@ -606,7 +610,7 @@
                   <th>Location</th>
                   <th>Priority</th>
                   <th>Suggested by</th>
-                  <th>Assign</th>
+                  <th>Assign to</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -626,7 +630,7 @@
                   <th>Task</th>
                   <th>Location</th>
                   <th>Priority</th>
-                  <th>Assign</th>
+                  <th>Done by / Assignee</th>
                   <th>Timestamps</th>
                   <th>Actions</th>
                 </tr>
@@ -650,16 +654,6 @@
 
     const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
 
-    function safeReadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        const parsed = raw ? JSON.parse(raw) : fallback;
-        return Array.isArray(parsed) ? parsed : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
     function nowStamp() {
       return new Date().toLocaleString('en-GB', {
         day: '2-digit',
@@ -670,7 +664,7 @@
       });
     }
 
-    const DEFAULT_TASKS = [
+    let tasks = JSON.parse(localStorage.getItem(TASKS_KEY)) || [
       {
         id: 1,
         title: 'Inspect roof drainage & shutters',
@@ -703,15 +697,12 @@
       }
     ];
 
-    let tasks = safeReadJson(TASKS_KEY, DEFAULT_TASKS);
-    let suggestions = safeReadJson(SUGGESTIONS_KEY, []);
+    let suggestions = JSON.parse(localStorage.getItem(SUGGESTIONS_KEY)) || [];
     let isAdminUnlocked = sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true';
 
     function saveData() {
-      try {
-        localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
-        localStorage.setItem(SUGGESTIONS_KEY, JSON.stringify(suggestions));
-      } catch {}
+      localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+      localStorage.setItem(SUGGESTIONS_KEY, JSON.stringify(suggestions));
     }
 
     function escapeHtml(text) {
@@ -735,6 +726,7 @@
         locs.map(loc => `<option value="${escapeHtml(loc)}"></option>`).join('');
     }
 
+    // Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const tab = btn.dataset.tab;
@@ -766,9 +758,9 @@
         if (locQuery && !loc.includes(locQuery)) return false;
         if (!query) return true;
         return (
-          (task.title || '').toLowerCase().includes(query) ||
+          task.title.toLowerCase().includes(query) ||
           loc.includes(query) ||
-          (task.priority || '').toLowerCase().includes(query) ||
+          task.priority.toLowerCase().includes(query) ||
           (task.assignee || '').toLowerCase().includes(query)
         );
       });
@@ -790,15 +782,15 @@
             <span class="location-pill">📍 ${escapeHtml(task.location || 'Unspecified')}</span>
           </div>
           <div class="task-prio">
-            <span class="badge prio-${escapeHtml(task.priority || 'Medium')}">${escapeHtml(task.priority || 'Medium')}</span>
+            <span class="badge prio-${escapeHtml(task.priority)}">${escapeHtml(task.priority)}</span>
           </div>
-          <div class="task-assign">
+          <div class="task-assignee">
             <input
               type="text"
-              class="assign-input"
+              class="assignee-input"
               value="${escapeHtml(task.assignee)}"
-              placeholder="Assign..."
-              onchange="updateAssign(${task.id}, this.value)"
+              placeholder="Who did / is doing it?"
+              onchange="updateAssignee(${task.id}, this.value)"
             />
           </div>
           <div class="row-timestamps">
@@ -899,7 +891,7 @@
               <option value="Low" ${task.priority === 'Low' ? 'selected' : ''}>Low</option>
             </select>
           </td>
-          <td><input type="text" class="inline-input" value="${escapeHtml(task.assignee)}" onchange="updateAssign(${task.id}, this.value)" /></td>
+          <td><input type="text" class="inline-input" value="${escapeHtml(task.assignee)}" onchange="updateAssignee(${task.id}, this.value)" /></td>
           <td class="muted" style="font-size: 0.76rem; white-space: nowrap;">
             <div>Added: ${escapeHtml(task.createdAt || '—')}</div>
             <div>Completed: ${task.done ? escapeHtml(task.completedAt || '—') : '—'}</div>
@@ -927,7 +919,7 @@
       renderAll();
     }
 
-    function updateAssign(id, value) {
+    function updateAssignee(id, value) {
       const task = tasks.find(t => t.id === id);
       if (!task) return;
       task.assignee = value.trim();
@@ -980,7 +972,7 @@
       const title = document.getElementById('adminTaskTitle').value.trim();
       const location = document.getElementById('adminTaskLocation').value.trim();
       const priority = document.getElementById('adminTaskPriority').value;
-      const assignee = document.getElementById('adminTaskAssign').value.trim();
+      const assignee = document.getElementById('adminTaskAssignee').value.trim();
       if (!title || !location) return;
 
       tasks.unshift({
