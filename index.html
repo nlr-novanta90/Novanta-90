@@ -29,10 +29,7 @@
       --shadow-hover: 0 16px 36px rgba(20, 28, 24, 0.22), 0 4px 12px rgba(20, 28, 24, 0.1);
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
     body {
       position: relative;
@@ -44,7 +41,6 @@
       overflow-x: hidden;
     }
 
-    /* Slightly blurred photo background + soft readability veil */
     body::before {
       content: "";
       position: fixed;
@@ -60,15 +56,11 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background:
-        linear-gradient(180deg, rgba(243, 239, 232, 0.46) 0%, rgba(231, 225, 214, 0.56) 100%);
+      background: linear-gradient(180deg, rgba(243, 239, 232, 0.46) 0%, rgba(231, 225, 214, 0.56) 100%);
       pointer-events: none;
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1180px; margin: 0 auto; }
 
     .error-banner {
       background: rgba(254, 226, 226, 0.95);
@@ -82,350 +74,106 @@
     }
 
     .header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 20px;
-      margin-bottom: 14px;
-      border-radius: 18px;
-      background: var(--glass-strong);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-float);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; padding: 14px 20px; margin-bottom: 14px; border-radius: 18px;
+      background: var(--glass-strong); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); box-shadow: var(--shadow-float);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      background: var(--sage);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(31, 41, 37, 0.18);
+      width: 48px; height: 48px; border-radius: 999px; background: var(--sage); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; flex-shrink: 0;
     }
+    .brand-title { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1.08; }
+    .brand-sub { margin: 2px 0 0; font-size: 0.72rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 
-    .brand-title {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      line-height: 1.08;
-    }
-
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 0.72rem;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .tab-btn {
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
+      background: rgba(255, 255, 255, 0.72); color: var(--ink); border: 1px solid var(--line);
+      padding: 8px 13px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
     }
-
-    .tab-btn.active {
-      background: var(--sage-dark);
-      color: #fff;
-      border-color: var(--sage-dark);
-    }
+    .tab-btn.active { background: var(--sage-dark); color: #fff; border-color: var(--sage-dark); }
 
     .glass-panel {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px;
       box-shadow: var(--shadow-float);
     }
 
-    h2 {
-      margin: 0 0 10px;
-      font-size: 1.08rem;
-    }
+    h2 { margin: 0 0 10px; font-size: 1.08rem; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
 
-    .muted {
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .toolbar-left {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      flex: 1;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .toolbar-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; }
 
     input, select, button {
-      padding: 8px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--ink);
-      font-size: 0.88rem;
+      padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.9); color: var(--ink); font-size: 0.88rem;
     }
+    button { background: var(--sage-dark); color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    .btn-secondary { background: rgba(31, 41, 37, 0.14); color: var(--ink); }
+    .btn-approve { background: #15803d; padding: 6px 10px; font-size: 0.82rem; }
+    .btn-delete { background: rgba(185, 28, 28, 0.14); color: var(--danger); border: 1px solid rgba(185, 28, 28, 0.28); padding: 6px 10px; font-size: 0.82rem; }
 
-    button {
-      background: var(--sage-dark);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .btn-secondary {
-      background: rgba(31, 41, 37, 0.14);
-      color: var(--ink);
-    }
-
-    .btn-approve {
-      background: #15803d;
-      padding: 6px 10px;
-      font-size: 0.82rem;
-    }
-
-    .btn-delete {
-      background: rgba(185, 28, 28, 0.14);
-      color: var(--danger);
-      border: 1px solid rgba(185, 28, 28, 0.28);
-      padding: 6px 10px;
-      font-size: 0.82rem;
-    }
-
-    .mini-stats {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .mini-stats { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .mini-stat {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid var(--line);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
+      background: rgba(255, 255, 255, 0.82); border: 1px solid var(--line);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: var(--muted);
     }
+    .mini-stat.high { background: var(--high-bg); color: var(--high-text); border-color: rgba(153, 27, 27, 0.22); }
 
-    .mini-stat.high {
-      background: var(--high-bg);
-      color: var(--high-text);
-      border-color: rgba(153, 27, 27, 0.22);
-    }
-
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .list-head,
-    .task-row {
+    .task-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .list-head, .task-row {
       display: grid;
       grid-template-columns: 24px minmax(0, 1.5fr) minmax(0, 1fr) 82px minmax(0, 1fr) minmax(0, 1.35fr);
-      align-items: center;
-      gap: 10px;
-      width: 100%;
+      align-items: center; gap: 10px; width: 100%;
     }
-
-    .list-head > *,
-    .task-row > * {
-      min-width: 0;
-    }
-
-    .list-head {
-      padding: 0 14px 6px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
+    .list-head > *, .task-row > * { min-width: 0; }
+    .list-head { padding: 0 14px 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 
     .task-row {
-      padding: 9px 14px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 6px 16px rgba(20, 28, 24, 0.1);
+      padding: 9px 14px; border-radius: 13px; background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 6px 16px rgba(20, 28, 24, 0.1);
       transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
-
-    .task-row:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .task-row.done {
-      background: var(--done-bg);
-      border-color: var(--done-border);
-    }
-
-    .task-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      margin: 0;
-      accent-color: #15803d;
-      cursor: pointer;
-    }
-
-    .task-title {
-      font-weight: 650;
-      font-size: 0.91rem;
-      line-height: 1.25;
-      overflow-wrap: anywhere;
-    }
-
-    .task-row.done .task-title {
-      text-decoration: line-through;
-      color: var(--done-text);
-    }
+    .task-row:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .task-row.done { background: var(--done-bg); border-color: var(--done-border); }
+    .task-row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: #15803d; cursor: pointer; }
+    .task-title { font-weight: 650; font-size: 0.91rem; line-height: 1.25; overflow-wrap: anywhere; }
+    .task-row.done .task-title { text-decoration: line-through; color: var(--done-text); }
 
     .location-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      background: var(--sage-soft);
-      color: var(--sage-dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600; background: var(--sage-soft); color: var(--sage-dark);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
     }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 700;
-      text-align: center;
-      width: fit-content;
-    }
-
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; text-align: center; width: fit-content; }
     .prio-High { background: var(--high-bg); color: var(--high-text); }
     .prio-Medium { background: var(--med-bg); color: var(--med-text); }
     .prio-Low { background: var(--low-bg); color: var(--low-text); }
 
-    .assign-input {
-      width: 100%;
-      padding: 5px 8px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.92);
-    }
-
-    .row-timestamps {
-      font-size: 0.72rem;
-      line-height: 1.35;
-      color: var(--muted);
-      text-align: left;
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-
-    .task-row.done .row-timestamps {
-      color: var(--done-text);
-    }
+    .assign-input { width: 100%; padding: 5px 8px; font-size: 0.82rem; border-radius: 8px; background: rgba(255, 255, 255, 0.92); }
+    .row-timestamps { font-size: 0.72rem; line-height: 1.35; color: var(--muted); text-align: left; white-space: normal; overflow-wrap: anywhere; }
+    .task-row.done .row-timestamps { color: var(--done-text); }
 
     @media (max-width: 960px) {
       .list-head { display: none; }
       .task-row {
         grid-template-columns: 24px 1fr auto;
-        grid-template-areas:
-          "check title prio"
-          "loc loc assign"
-          "time time time";
+        grid-template-areas: "check title prio" "loc loc assign" "time time time";
         gap: 6px 8px;
       }
-      .task-check { grid-area: check; }
-      .task-title { grid-area: title; }
-      .task-prio { grid-area: prio; }
-      .task-loc { grid-area: loc; }
-      .task-assign { grid-area: assign; }
-      .row-timestamps { grid-area: time; text-align: left; }
+      .task-check { grid-area: check; } .task-title { grid-area: title; } .task-prio { grid-area: prio; }
+      .task-loc { grid-area: loc; } .task-assign { grid-area: assign; } .row-timestamps { grid-area: time; text-align: left; }
     }
 
-    .locations-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 10px;
-    }
+    .locations-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .loc-card { padding: 13px 15px; border-radius: 14px; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(255, 255, 255, 0.92); box-shadow: 0 6px 16px rgba(20, 28, 24, 0.1); cursor: pointer; }
+    .loc-name { font-weight: 700; font-size: 0.96rem; margin-bottom: 3px; }
 
-    .loc-card {
-      padding: 13px 15px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 6px 16px rgba(20, 28, 24, 0.1);
-      cursor: pointer;
-    }
-
-    .loc-name {
-      font-weight: 700;
-      font-size: 0.96rem;
-      margin-bottom: 3px;
-    }
-
-    .grid-form, .suggest-form {
-      display: grid;
-      grid-template-columns: 2fr 1.1fr 1fr 1.1fr auto;
-      gap: 8px;
-    }
-
-    @media (max-width: 860px) {
-      .grid-form, .suggest-form {
-        grid-template-columns: 1fr;
-      }
-    }
+    .grid-form, .suggest-form { display: grid; grid-template-columns: 2fr 1.1fr 1fr 1.1fr auto; gap: 8px; }
+    @media (max-width: 860px) { .grid-form, .suggest-form { grid-template-columns: 1fr; } }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 720px; }
@@ -460,6 +208,7 @@
         <button class="tab-btn" data-tab="locations" type="button">Locations</button>
         <button class="tab-btn" data-tab="suggestions" type="button">Suggest a Task</button>
         <button class="tab-btn" data-tab="admin" type="button">Admin Panel</button>
+        <button class="tab-btn" id="syncBtn" type="button">Sync</button>
       </nav>
     </header>
 
@@ -475,18 +224,14 @@
           </select>
         </div>
         <div class="mini-stats">
+          <span class="mini-stat" id="syncStatusStat">Local only</span>
           <span class="mini-stat" id="totalTasksStat">0 tasks</span>
           <span class="mini-stat high" id="highPrioStat">0 high priority</span>
         </div>
       </div>
 
       <div class="list-head" aria-hidden="true">
-        <div></div>
-        <div>Task</div>
-        <div>Location</div>
-        <div>Priority</div>
-        <div>Assign</div>
-        <div>Added / Completed</div>
+        <div></div><div>Task</div><div>Location</div><div>Priority</div><div>Assign</div><div>Added / Completed</div>
       </div>
 
       <div id="publicTaskList" class="task-list"></div>
@@ -506,9 +251,7 @@
 
     <section id="tab-suggestions" class="glass-panel hidden">
       <h2>Suggest a Task</h2>
-      <p class="muted" style="margin-top: 0;">
-        Submit a task idea including the location. "Suggested by" records who submitted it, not who is assigned to do it.
-      </p>
+      <p class="muted" style="margin-top: 0;">Submit a task idea including the location. "Suggested by" records who submitted it, not who is assigned to do it.</p>
       <form id="suggestionForm" class="suggest-form">
         <input type="text" id="sugTitle" placeholder="Which task do you suggest?" required />
         <input type="text" id="sugLocation" list="locationSuggestions" placeholder="Location (e.g. Il Casale)" required />
@@ -560,16 +303,7 @@
           <h2>Pending Suggestions</h2>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Task</th>
-                  <th>Location</th>
-                  <th>Priority</th>
-                  <th>Suggested by</th>
-                  <th>Assign</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Task</th><th>Location</th><th>Priority</th><th>Suggested by</th><th>Assign</th><th>Actions</th></tr></thead>
               <tbody id="suggestionList"></tbody>
             </table>
             <div id="suggestionsEmpty" class="empty hidden">No pending suggestions.</div>
@@ -580,17 +314,7 @@
           <h2>Manage All Tasks</h2>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Done</th>
-                  <th>Task</th>
-                  <th>Location</th>
-                  <th>Priority</th>
-                  <th>Assign</th>
-                  <th>Timestamps</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Done</th><th>Task</th><th>Location</th><th>Priority</th><th>Assign</th><th>Timestamps</th><th>Actions</th></tr></thead>
               <tbody id="adminTaskList"></tbody>
             </table>
             <div id="adminTasksEmpty" class="empty hidden">No tasks yet.</div>
@@ -603,13 +327,7 @@
   </div>
 
   <script>
-    window.addEventListener('error', function (e) {
-      const banner = document.getElementById('errorBanner');
-      if (banner) {
-        banner.style.display = 'block';
-        banner.textContent = 'Page script error: ' + (e.message || 'Unknown error');
-      }
-    });
+    const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxrTvMbs61Rgo6XhpimF8d4iB3eVdt8S4CYBbC1caod1hsQpNbCBnkNXaBMNpL-h2qX/exec';
 
     const ADMIN_PASSWORD = 'NLRE90';
     const TASKS_KEY = 'novanta90_worklist_tasks_v1';
@@ -618,71 +336,109 @@
     const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
 
     const DEFAULT_TASKS = [
-      {
-        id: 1,
-        title: 'Inspect roof drainage & shutters',
-        location: 'Castello di Gello',
-        priority: 'High',
-        assignee: 'Marco',
-        done: false,
-        createdAt: '18 Dec 2026, 09:15',
-        completedAt: null
-      },
-      {
-        id: 2,
-        title: 'Prepare terrace staging photos',
-        location: 'Il Casale',
-        priority: 'Medium',
-        assignee: 'Elena',
-        done: false,
-        createdAt: '18 Dec 2026, 10:40',
-        completedAt: null
-      },
-      {
-        id: 3,
-        title: 'Verify boundary survey documents',
-        location: 'The Orchard',
-        priority: 'Low',
-        assignee: 'Luca',
-        done: true,
-        createdAt: '16 Dec 2026, 14:05',
-        completedAt: '17 Dec 2026, 16:30'
-      }
+      { id: 1, title: 'Inspect roof drainage & shutters', location: 'Castello di Gello', priority: 'High', assignee: 'Marco', done: false, createdAt: '18 Dec 2026, 09:15', completedAt: null },
+      { id: 2, title: 'Prepare terrace staging photos', location: 'Il Casale', priority: 'Medium', assignee: 'Elena', done: false, createdAt: '18 Dec 2026, 10:40', completedAt: null },
+      { id: 3, title: 'Verify boundary survey documents', location: 'The Orchard', priority: 'Low', assignee: 'Luca', done: true, createdAt: '16 Dec 2026, 14:05', completedAt: '17 Dec 2026, 16:30' }
     ];
+
+    function hasSheetApi() {
+      return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(SHEET_API_URL.trim());
+    }
+
+    function showBanner(msg) {
+      const el = document.getElementById('errorBanner');
+      if (!el) return;
+      if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
+      el.style.display = 'block';
+      el.textContent = msg;
+    }
 
     function safeReadJson(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
+        const parsed = raw ? JSON.parse(raw) : fallback;
         return Array.isArray(parsed) ? parsed : fallback;
-      } catch (err) {
-        return fallback;
-      }
+      } catch { return fallback; }
     }
 
     function nowStamp() {
-      return new Date().toLocaleString('en-GB', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      return new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     }
 
     let tasks = safeReadJson(TASKS_KEY, DEFAULT_TASKS);
     let suggestions = safeReadJson(SUGGESTIONS_KEY, []);
+    let adminPasswordCache = '';
+    let isEditingInput = false;
     let isAdminUnlocked = false;
-    try {
-      isAdminUnlocked = sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true';
-    } catch (err) {}
+    try { isAdminUnlocked = sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true'; } catch {}
 
-    function saveData() {
+    function setSyncBadge(text) {
+      const el = document.getElementById('syncStatusStat');
+      if (el) el.textContent = text;
+    }
+
+    function saveLocal() {
       try {
         localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
         localStorage.setItem(SUGGESTIONS_KEY, JSON.stringify(suggestions));
-      } catch (err) {}
+      } catch {}
+    }
+
+    async function pullFromSheet() {
+      if (!hasSheetApi()) {
+        setSyncBadge('Local only');
+        showBanner('Sheet sync is not active yet: fill in SHEET_API_URL in index.html with your Google Apps Script /exec URL.');
+        return;
+      }
+      if (isEditingInput) return;
+      try {
+        setSyncBadge('Syncing...');
+        const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        const data = await res.json();
+        if (data && data.ok) {
+          tasks = Array.isArray(data.tasks) ? data.tasks : [];
+          suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
+          saveLocal();
+          renderAll();
+          setSyncBadge('Synced');
+          showBanner('');
+        } else {
+          setSyncBadge('Sync retry');
+          showBanner('Google Sheet returned an error: ' + (data && data.error ? data.error : 'Unknown'));
+        }
+      } catch {
+        setSyncBadge('Offline cache');
+        showBanner('Could not reach Google Sheet. Check that the Web App is deployed with access set to Anyone.');
+      }
+    }
+
+    async function pushAction(payload) {
+      saveLocal();
+      renderAll();
+      if (!hasSheetApi()) return;
+      try {
+        setSyncBadge('Saving...');
+        const res = await fetch(SHEET_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(Object.assign({ password: adminPasswordCache || ADMIN_PASSWORD }, payload))
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          tasks = Array.isArray(data.tasks) ? data.tasks : tasks;
+          suggestions = Array.isArray(data.suggestions) ? data.suggestions : suggestions;
+          saveLocal();
+          renderAll();
+          setSyncBadge('Synced');
+          showBanner('');
+        } else {
+          setSyncBadge('Sync retry');
+          showBanner('Save failed: ' + (data && data.error ? data.error : 'Unknown'));
+        }
+      } catch {
+        setSyncBadge('Sync retry');
+        showBanner('Could not save to Google Sheet. Check your Web App URL and deployment permissions.');
+      }
     }
 
     function escapeHtml(text) {
@@ -692,29 +448,23 @@
     }
 
     function getSortedTasks() {
-      return tasks.slice().sort(function (a, b) {
+      return tasks.slice().sort((a, b) => {
         if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
         const pDiff = (PRIORITY_RANK[a.priority] ?? 9) - (PRIORITY_RANK[b.priority] ?? 9);
-        if (pDiff !== 0) return pDiff;
-        return (b.id || 0) - (a.id || 0);
+        return pDiff !== 0 ? pDiff : (b.id || 0) - (a.id || 0);
       });
     }
 
     function syncLocationDatalist() {
-      const set = new Set();
-      tasks.forEach(function (t) {
-        const loc = (t.location || '').trim();
-        if (loc) set.add(loc);
-      });
-      const locs = Array.from(set).sort();
+      const locs = [...new Set(tasks.map(t => (t.location || '').trim()).filter(Boolean))].sort();
       document.getElementById('locationSuggestions').innerHTML =
-        locs.map(function (loc) { return '<option value="' + escapeHtml(loc) + '"></option>'; }).join('');
+        locs.map(loc => `<option value="${escapeHtml(loc)}"></option>`).join('');
     }
 
-    document.querySelectorAll('.tab-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
         const tab = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.toggle('active', b === btn));
         document.getElementById('tab-tasks').classList.toggle('hidden', tab !== 'tasks');
         document.getElementById('tab-locations').classList.toggle('hidden', tab !== 'locations');
         document.getElementById('tab-suggestions').classList.toggle('hidden', tab !== 'suggestions');
@@ -725,9 +475,9 @@
 
     function renderStats() {
       const total = tasks.length;
-      const highOpen = tasks.filter(function (t) { return t.priority === 'High' && !t.done; }).length;
-      document.getElementById('totalTasksStat').textContent = total + ' ' + (total === 1 ? 'task' : 'tasks');
-      document.getElementById('highPrioStat').textContent = highOpen + ' high priority';
+      const highOpen = tasks.filter(t => t.priority === 'High' && !t.done).length;
+      document.getElementById('totalTasksStat').textContent = `${total} ${total === 1 ? 'task' : 'tasks'}`;
+      document.getElementById('highPrioStat').textContent = `${highOpen} high priority`;
     }
 
     function renderPublicTasks() {
@@ -735,18 +485,13 @@
       const locQuery = document.getElementById('locationSearchInput').value.trim().toLowerCase();
       const status = document.getElementById('statusFilter').value;
 
-      const filtered = getSortedTasks().filter(function (task) {
+      const filtered = getSortedTasks().filter(task => {
         if (status === 'open' && task.done) return false;
         if (status === 'done' && !task.done) return false;
         const loc = (task.location || '').toLowerCase();
-        if (locQuery && loc.indexOf(locQuery) === -1) return false;
+        if (locQuery && !loc.includes(locQuery)) return false;
         if (!query) return true;
-        return (
-          (task.title || '').toLowerCase().indexOf(query) !== -1 ||
-          loc.indexOf(query) !== -1 ||
-          (task.priority || '').toLowerCase().indexOf(query) !== -1 ||
-          (task.assignee || '').toLowerCase().indexOf(query) !== -1
-        );
+        return (task.title || '').toLowerCase().includes(query) || loc.includes(query) || (task.priority || '').toLowerCase().includes(query) || (task.assignee || '').toLowerCase().includes(query);
       });
 
       const list = document.getElementById('publicTaskList');
@@ -754,17 +499,18 @@
       list.innerHTML = '';
       empty.classList.toggle('hidden', filtered.length > 0);
 
-      filtered.forEach(function (task) {
+      filtered.forEach(task => {
         const row = document.createElement('div');
-        row.className = 'task-row' + (task.done ? ' done' : '');
+        row.className = `task-row${task.done ? ' done' : ''}`;
         const prio = escapeHtml(task.priority || 'Medium');
-        row.innerHTML =
-          '<div class="task-check"><input type="checkbox" ' + (task.done ? 'checked' : '') + ' onchange="toggleDone(' + task.id + ')" aria-label="Mark task done" /></div>' +
-          '<div class="task-title">' + escapeHtml(task.title) + '</div>' +
-          '<div class="task-loc"><span class="location-pill">📍 ' + escapeHtml(task.location || 'Unspecified') + '</span></div>' +
-          '<div class="task-prio"><span class="badge prio-' + prio + '">' + prio + '</span></div>' +
-          '<div class="task-assign"><input type="text" class="assign-input" value="' + escapeHtml(task.assignee) + '" placeholder="Assign..." onchange="updateAssign(' + task.id + ', this.value)" /></div>' +
-          '<div class="row-timestamps"><div>Added: ' + escapeHtml(task.createdAt || '—') + '</div><div>Completed: ' + (task.done ? escapeHtml(task.completedAt || '—') : 'Open') + '</div></div>';
+        row.innerHTML = `
+          <div class="task-check"><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" aria-label="Mark task done" /></div>
+          <div class="task-title">${escapeHtml(task.title)}</div>
+          <div class="task-loc"><span class="location-pill">📍 ${escapeHtml(task.location || 'Unspecified')}</span></div>
+          <div class="task-prio"><span class="badge prio-${prio}">${prio}</span></div>
+          <div class="task-assign"><input type="text" class="assign-input" value="${escapeHtml(task.assignee)}" placeholder="Assign..." onchange="updateAssign(${task.id}, this.value)" /></div>
+          <div class="row-timestamps"><div>Added: ${escapeHtml(task.createdAt || '—')}</div><div>Completed: ${task.done ? escapeHtml(task.completedAt || '—') : 'Open'}</div></div>
+        `;
         list.appendChild(row);
       });
     }
@@ -772,32 +518,21 @@
     function renderLocationsTab() {
       const filter = document.getElementById('locationsTabSearch').value.trim().toLowerCase();
       const map = new Map();
-
-      tasks.forEach(function (t) {
+      tasks.forEach(t => {
         const loc = (t.location || 'Unspecified').trim();
         if (!map.has(loc)) map.set(loc, { total: 0, open: 0, done: 0 });
         const entry = map.get(loc);
         entry.total += 1;
-        if (t.done) entry.done += 1;
-        else entry.open += 1;
+        if (t.done) entry.done += 1; else entry.open += 1;
       });
-
-      const entries = Array.from(map.entries())
-        .filter(function (pair) { return !filter || pair[0].toLowerCase().indexOf(filter) !== -1; })
-        .sort(function (a, b) { return a[0].localeCompare(b[0]); });
-
+      const entries = [...map.entries()].filter(([loc]) => !filter || loc.toLowerCase().includes(filter)).sort((a, b) => a[0].localeCompare(b[0]));
       const grid = document.getElementById('locationsGrid');
       grid.innerHTML = entries.length ? '' : '<div class="empty">No matching locations.</div>';
-
-      entries.forEach(function (pair) {
-        const loc = pair[0];
-        const info = pair[1];
+      entries.forEach(([loc, info]) => {
         const card = document.createElement('div');
         card.className = 'loc-card';
-        card.innerHTML =
-          '<div class="loc-name">📍 ' + escapeHtml(loc) + '</div>' +
-          '<div class="muted">' + info.open + ' open · ' + info.done + ' completed · ' + info.total + ' total</div>';
-        card.addEventListener('click', function () {
+        card.innerHTML = `<div class="loc-name">📍 ${escapeHtml(loc)}</div><div class="muted">${info.open} open · ${info.done} completed · ${info.total} total</div>`;
+        card.addEventListener('click', () => {
           document.getElementById('locationSearchInput').value = loc;
           document.querySelector('[data-tab="tasks"]').click();
         });
@@ -814,23 +549,16 @@
       const sugEmpty = document.getElementById('suggestionsEmpty');
       sugBody.innerHTML = '';
       sugEmpty.classList.toggle('hidden', suggestions.length > 0);
-
-      suggestions.forEach(function (sug) {
+      suggestions.forEach(sug => {
         const tr = document.createElement('tr');
-        tr.innerHTML =
-          '<td><input type="text" class="inline-input" id="sug-title-' + sug.id + '" value="' + escapeHtml(sug.title) + '" /></td>' +
-          '<td><input type="text" class="inline-input" id="sug-loc-' + sug.id + '" value="' + escapeHtml(sug.location || '') + '" /></td>' +
-          '<td><select class="inline-select" id="sug-prio-' + sug.id + '">' +
-            '<option value="High"' + (sug.priority === 'High' ? ' selected' : '') + '>High</option>' +
-            '<option value="Medium"' + (sug.priority === 'Medium' ? ' selected' : '') + '>Medium</option>' +
-            '<option value="Low"' + (sug.priority === 'Low' ? ' selected' : '') + '>Low</option>' +
-          '</select></td>' +
-          '<td>' + escapeHtml(sug.suggestedBy) + '</td>' +
-          '<td><input type="text" class="inline-input" id="sug-assign-' + sug.id + '" placeholder="Optional" /></td>' +
-          '<td><div class="actions">' +
-            '<button type="button" class="btn-approve" onclick="approveSuggestion(' + sug.id + ')">Approve</button>' +
-            '<button type="button" class="btn-delete" onclick="rejectSuggestion(' + sug.id + ')">Reject</button>' +
-          '</div></td>';
+        tr.innerHTML = `
+          <td><input type="text" class="inline-input" id="sug-title-${sug.id}" value="${escapeHtml(sug.title)}" /></td>
+          <td><input type="text" class="inline-input" id="sug-loc-${sug.id}" value="${escapeHtml(sug.location || '')}" /></td>
+          <td><select class="inline-select" id="sug-prio-${sug.id}"><option value="High" ${sug.priority === 'High' ? 'selected' : ''}>High</option><option value="Medium" ${sug.priority === 'Medium' ? 'selected' : ''}>Medium</option><option value="Low" ${sug.priority === 'Low' ? 'selected' : ''}>Low</option></select></td>
+          <td>${escapeHtml(sug.suggestedBy)}</td>
+          <td><input type="text" class="inline-input" id="sug-assign-${sug.id}" placeholder="Optional" /></td>
+          <td><div class="actions"><button type="button" class="btn-approve" onclick="approveSuggestion(${sug.id})">Approve</button><button type="button" class="btn-delete" onclick="rejectSuggestion(${sug.id})">Reject</button></div></td>
+        `;
         sugBody.appendChild(tr);
       });
 
@@ -839,166 +567,133 @@
       const sorted = getSortedTasks();
       adminBody.innerHTML = '';
       adminEmpty.classList.toggle('hidden', sorted.length > 0);
-
-      sorted.forEach(function (task) {
+      sorted.forEach(task => {
         const tr = document.createElement('tr');
         if (task.done) tr.classList.add('done-row');
-        tr.innerHTML =
-          '<td><input type="checkbox" ' + (task.done ? 'checked' : '') + ' onchange="toggleDone(' + task.id + ')" /></td>' +
-          '<td><input type="text" class="inline-input" value="' + escapeHtml(task.title) + '" onchange="updateTaskField(' + task.id + ', \'title\', this.value)" /></td>' +
-          '<td><input type="text" class="inline-input" value="' + escapeHtml(task.location || '') + '" onchange="updateTaskField(' + task.id + ', \'location\', this.value)" /></td>' +
-          '<td><select class="inline-select" onchange="updateTaskField(' + task.id + ', \'priority\', this.value)">' +
-            '<option value="High"' + (task.priority === 'High' ? ' selected' : '') + '>High</option>' +
-            '<option value="Medium"' + (task.priority === 'Medium' ? ' selected' : '') + '>Medium</option>' +
-            '<option value="Low"' + (task.priority === 'Low' ? ' selected' : '') + '>Low</option>' +
-          '</select></td>' +
-          '<td><input type="text" class="inline-input" value="' + escapeHtml(task.assignee) + '" onchange="updateAssign(' + task.id + ', this.value)" /></td>' +
-          '<td class="muted" style="font-size: 0.76rem; white-space: nowrap;"><div>Added: ' + escapeHtml(task.createdAt || '—') + '</div><div>Completed: ' + (task.done ? escapeHtml(task.completedAt || '—') : '—') + '</div></td>' +
-          '<td><button type="button" class="btn-delete" onclick="deleteTask(' + task.id + ')">Delete</button></td>';
+        tr.innerHTML = `
+          <td><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" /></td>
+          <td><input type="text" class="inline-input" value="${escapeHtml(task.title)}" onchange="updateTaskField(${task.id}, 'title', this.value)" /></td>
+          <td><input type="text" class="inline-input" value="${escapeHtml(task.location || '')}" onchange="updateTaskField(${task.id}, 'location', this.value)" /></td>
+          <td><select class="inline-select" onchange="updateTaskField(${task.id}, 'priority', this.value)"><option value="High" ${task.priority === 'High' ? 'selected' : ''}>High</option><option value="Medium" ${task.priority === 'Medium' ? 'selected' : ''}>Medium</option><option value="Low" ${task.priority === 'Low' ? 'selected' : ''}>Low</option></select></td>
+          <td><input type="text" class="inline-input" value="${escapeHtml(task.assignee)}" onchange="updateAssign(${task.id}, this.value)" /></td>
+          <td class="muted" style="font-size: 0.76rem; white-space: nowrap;"><div>Added: ${escapeHtml(task.createdAt || '—')}</div><div>Completed: ${task.done ? escapeHtml(task.completedAt || '—') : '—'}</div></td>
+          <td><button type="button" class="btn-delete" onclick="deleteTask(${task.id})">Delete</button></td>
+        `;
         adminBody.appendChild(tr);
       });
     }
 
-    function renderAll() {
-      syncLocationDatalist();
-      renderStats();
-      renderPublicTasks();
-      renderLocationsTab();
-      renderAdminState();
-    }
+    function renderAll() { syncLocationDatalist(); renderStats(); renderPublicTasks(); renderLocationsTab(); renderAdminState(); }
 
     function toggleDone(id) {
-      const task = tasks.find(function (t) { return t.id === id; });
-      if (!task) return;
-      task.done = !task.done;
-      task.completedAt = task.done ? nowStamp() : null;
-      saveData();
-      renderAll();
+      tasks = tasks.map(t => t.id === id ? Object.assign({}, t, { done: !t.done, completedAt: !t.done ? nowStamp() : null }) : t);
+      pushAction({ action: 'toggleDone', id });
     }
 
     function updateAssign(id, value) {
-      const task = tasks.find(function (t) { return t.id === id; });
-      if (!task) return;
-      task.assignee = value.trim();
-      saveData();
-      renderAll();
+      tasks = tasks.map(t => t.id === id ? Object.assign({}, t, { assignee: value.trim() }) : t);
+      pushAction({ action: 'updateAssign', id, assignee: value.trim() });
     }
 
-    document.getElementById('suggestionForm').addEventListener('submit', function (e) {
+    document.getElementById('suggestionForm').addEventListener('submit', e => {
       e.preventDefault();
       const title = document.getElementById('sugTitle').value.trim();
       const location = document.getElementById('sugLocation').value.trim();
       const priority = document.getElementById('sugPriority').value;
       const suggestedBy = document.getElementById('sugBy').value.trim();
       if (!title || !location || !suggestedBy) return;
-      suggestions.unshift({ id: Date.now(), title: title, location: location, priority: priority, suggestedBy: suggestedBy });
-      saveData();
+      suggestions.unshift({ id: Date.now(), title, location, priority, suggestedBy });
       e.target.reset();
       const msg = document.getElementById('sugMessage');
       msg.textContent = 'Suggestion submitted for admin review.';
       msg.classList.remove('hidden');
-      setTimeout(function () { msg.classList.add('hidden'); }, 3000);
-      renderAdminState();
+      setTimeout(() => msg.classList.add('hidden'), 3000);
+      pushAction({ action: 'addSuggestion', title, location, priority, suggestedBy });
     });
 
-    document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+    document.getElementById('adminLoginForm').addEventListener('submit', e => {
       e.preventDefault();
       const input = document.getElementById('adminPasswordInput');
       const err = document.getElementById('adminError');
       if (input.value === ADMIN_PASSWORD) {
+        adminPasswordCache = input.value;
         isAdminUnlocked = true;
-        try { sessionStorage.setItem(ADMIN_AUTH_KEY, 'true'); } catch (ex) {}
+        try { sessionStorage.setItem(ADMIN_AUTH_KEY, 'true'); } catch {}
         err.classList.add('hidden');
         input.value = '';
         renderAdminState();
-      } else {
-        err.classList.remove('hidden');
-      }
+      } else { err.classList.remove('hidden'); }
     });
 
-    document.getElementById('lockAdminBtn').addEventListener('click', function () {
+    document.getElementById('lockAdminBtn').addEventListener('click', () => {
       isAdminUnlocked = false;
-      try { sessionStorage.removeItem(ADMIN_AUTH_KEY); } catch (ex) {}
+      adminPasswordCache = '';
+      try { sessionStorage.removeItem(ADMIN_AUTH_KEY); } catch {}
       renderAdminState();
     });
 
-    document.getElementById('resetDataBtn').addEventListener('click', function () {
+    document.getElementById('resetDataBtn').addEventListener('click', () => {
       tasks = DEFAULT_TASKS.slice();
       suggestions = [];
-      saveData();
-      renderAll();
+      pushAction({ action: 'resetDemo' });
     });
 
-    document.getElementById('adminAddForm').addEventListener('submit', function (e) {
+    document.getElementById('adminAddForm').addEventListener('submit', e => {
       e.preventDefault();
       const title = document.getElementById('adminTaskTitle').value.trim();
       const location = document.getElementById('adminTaskLocation').value.trim();
       const priority = document.getElementById('adminTaskPriority').value;
       const assignee = document.getElementById('adminTaskAssign').value.trim();
       if (!title || !location) return;
-      tasks.unshift({
-        id: Date.now(),
-        title: title,
-        location: location,
-        priority: priority,
-        assignee: assignee,
-        done: false,
-        createdAt: nowStamp(),
-        completedAt: null
-      });
-      saveData();
+      tasks.unshift({ id: Date.now(), title, location, priority, assignee, done: false, createdAt: nowStamp(), completedAt: null });
       e.target.reset();
-      renderAll();
+      pushAction({ action: 'addTask', title, location, priority, assignee });
     });
 
     function updateTaskField(id, field, value) {
-      const task = tasks.find(function (t) { return t.id === id; });
-      if (!task) return;
-      task[field] = field === 'priority' ? value : value.trim();
-      saveData();
-      renderAll();
+      const nextVal = field === 'priority' ? value : value.trim();
+      tasks = tasks.map(t => t.id === id ? Object.assign({}, t, { [field]: nextVal }) : t);
+      pushAction({ action: 'updateTask', id, field, value: nextVal });
     }
 
     function deleteTask(id) {
-      tasks = tasks.filter(function (t) { return t.id !== id; });
-      saveData();
-      renderAll();
+      tasks = tasks.filter(t => t.id !== id);
+      pushAction({ action: 'deleteTask', id });
     }
 
     function approveSuggestion(id) {
-      const sug = suggestions.find(function (s) { return s.id === id; });
+      const sug = suggestions.find(s => s.id === id);
       if (!sug) return;
-      const title = document.getElementById('sug-title-' + id).value.trim() || sug.title;
-      const location = document.getElementById('sug-loc-' + id).value.trim() || sug.location || 'Unspecified';
-      const priority = document.getElementById('sug-prio-' + id).value;
-      const assignee = document.getElementById('sug-assign-' + id).value.trim();
-      tasks.unshift({
-        id: Date.now(),
-        title: title,
-        location: location,
-        priority: priority,
-        assignee: assignee,
-        done: false,
-        createdAt: nowStamp(),
-        completedAt: null
-      });
-      suggestions = suggestions.filter(function (s) { return s.id !== id; });
-      saveData();
-      renderAll();
+      const title = document.getElementById(`sug-title-${id}`).value.trim() || sug.title;
+      const location = document.getElementById(`sug-loc-${id}`).value.trim() || sug.location || 'Unspecified';
+      const priority = document.getElementById(`sug-prio-${id}`).value;
+      const assignee = document.getElementById(`sug-assign-${id}`).value.trim();
+      tasks.unshift({ id: Date.now(), title, location, priority, assignee, done: false, createdAt: nowStamp(), completedAt: null });
+      suggestions = suggestions.filter(s => s.id !== id);
+      pushAction({ action: 'approveSuggestion', id, title, location, priority, assignee });
     }
 
     function rejectSuggestion(id) {
-      suggestions = suggestions.filter(function (s) { return s.id !== id; });
-      saveData();
-      renderAdminState();
+      suggestions = suggestions.filter(s => s.id !== id);
+      pushAction({ action: 'rejectSuggestion', id });
     }
 
+    document.addEventListener('focusin', e => {
+      if (e.target && e.target.closest('.task-list, #adminTaskList, #suggestionList')) isEditingInput = true;
+    });
+    document.addEventListener('focusout', e => {
+      if (e.target && e.target.closest('.task-list, #adminTaskList, #suggestionList')) isEditingInput = false;
+    });
+
+    document.getElementById('syncBtn').addEventListener('click', pullFromSheet);
     document.getElementById('searchInput').addEventListener('input', renderPublicTasks);
     document.getElementById('locationSearchInput').addEventListener('input', renderPublicTasks);
     document.getElementById('statusFilter').addEventListener('change', renderPublicTasks);
     document.getElementById('locationsTabSearch').addEventListener('input', renderLocationsTab);
 
     renderAll();
+    pullFromSheet();
+    setInterval(pullFromSheet, 8000);
   </script>
 </body>
 </html>
