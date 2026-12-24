@@ -128,7 +128,7 @@
     .task-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
     .list-head, .task-row {
       display: grid;
-      grid-template-columns: 24px minmax(0, 1.5fr) minmax(0, 1fr) 92px minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-columns: 24px minmax(0, 1.6fr) minmax(0, 1fr) 92px minmax(0, 1fr) minmax(0, 1.15fr);
       align-items: center; gap: 10px; width: 100%;
     }
     .list-head > *, .task-row > * { min-width: 0; }
@@ -143,7 +143,16 @@
     .task-row.done { background: var(--done-bg); border-color: var(--done-border); }
     .task-row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: #15803d; cursor: pointer; }
     .task-title { font-weight: 650; font-size: 0.91rem; line-height: 1.25; overflow-wrap: anywhere; }
+    .task-extra { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
     .task-row.done .task-title { text-decoration: line-through; color: var(--done-text); }
+
+    .section-row {
+      padding: 8px 14px; border-radius: 11px;
+      background: rgba(95, 117, 107, 0.16);
+      border-left: 4px solid var(--sage-dark);
+      font-weight: 700; font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--ink);
+    }
 
     .location-pill {
       display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
@@ -334,8 +343,8 @@
     const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyEU65z7t1Jo7AIozXVCZSfTS6IAm6j8fDwRobbqwZnPN8h8raP191RtdKrVyNcpQ2T/exec';
 
     const ADMIN_PASSWORD = 'NLRE90';
-    const TASKS_KEY = 'novanta90_worklist_tasks_v2';
-    const SUGGESTIONS_KEY = 'novanta90_worklist_suggestions_v2';
+    const TASKS_KEY = 'novanta90_worklist_tasks_v3';
+    const SUGGESTIONS_KEY = 'novanta90_worklist_suggestions_v3';
     const ADMIN_AUTH_KEY = 'novanta90_worklist_admin_auth_v1';
     const PRIORITIES = ['High', 'Medium', 'Neutral', 'Low'];
     const PRIORITY_RANK = { High: 0, Medium: 1, Neutral: 2, Low: 3 };
@@ -405,7 +414,6 @@
     async function pullFromSheet() {
       if (!hasSheetApi()) {
         setSyncBadge('Set /exec URL');
-        showBanner('Vul eerst je nieuwe /exec-URL in bij SHEET_API_URL in index.html.');
         return;
       }
       if (isEditingInput) return;
@@ -492,8 +500,9 @@
     });
 
     function renderStats() {
-      const total = tasks.length;
-      const highOpen = tasks.filter(t => normalizePriority(t.priority) === 'High' && !t.done).length;
+      const realTasks = tasks.filter(t => !t.isSection);
+      const total = realTasks.length;
+      const highOpen = realTasks.filter(t => normalizePriority(t.priority) === 'High' && !t.done).length;
       document.getElementById('totalTasksStat').textContent = `${total} ${total === 1 ? 'task' : 'tasks'}`;
       document.getElementById('highPrioStat').textContent = `${highOpen} high priority`;
     }
@@ -504,12 +513,17 @@
       const status = document.getElementById('statusFilter').value;
 
       const filtered = getSortedTasks().filter(task => {
+        if (task.isSection) {
+          const loc = (task.location || '').toLowerCase();
+          return !locQuery || loc.includes(locQuery);
+        }
         if (status === 'open' && task.done) return false;
         if (status === 'done' && !task.done) return false;
         const loc = (task.location || '').toLowerCase();
         if (locQuery && !loc.includes(locQuery)) return false;
         if (!query) return true;
         return (task.title || '').toLowerCase().includes(query)
+          || (task.extra || '').toLowerCase().includes(query)
           || loc.includes(query)
           || normalizePriority(task.priority).toLowerCase().includes(query)
           || (task.assignee || '').toLowerCase().includes(query);
@@ -518,15 +532,23 @@
       const list = document.getElementById('publicTaskList');
       const empty = document.getElementById('publicEmpty');
       list.innerHTML = '';
-      empty.classList.toggle('hidden', filtered.length > 0);
+      empty.classList.toggle('hidden', filtered.filter(t => !t.isSection).length > 0);
 
       filtered.forEach(task => {
+        if (task.isSection) {
+          const sec = document.createElement('div');
+          sec.className = 'section-row';
+          sec.textContent = `${task.location || ''} — ${task.extra || task.title}`;
+          list.appendChild(sec);
+          return;
+        }
         const row = document.createElement('div');
         row.className = `task-row${task.done ? ' done' : ''}`;
         const prio = normalizePriority(task.priority);
+        const extraHtml = task.extra ? `<span class="task-extra">${escapeHtml(task.extra)}</span>` : '';
         row.innerHTML = `
           <div class="task-check"><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" aria-label="Mark task done" /></div>
-          <div class="task-title">${escapeHtml(task.title)}</div>
+          <div class="task-title">${escapeHtml(task.title)}${extraHtml}</div>
           <div class="task-loc"><span class="location-pill">📍 ${escapeHtml(task.location || 'Unspecified')}</span></div>
           <div class="task-prio"><span class="badge prio-${prio}">${prio}</span></div>
           <div class="task-assign"><input type="text" class="assign-input" value="${escapeHtml(task.assignee)}" placeholder="Assign..." onchange="updateAssign(${task.id}, this.value)" /></div>
@@ -539,7 +561,7 @@
     function renderLocationsTab() {
       const filter = document.getElementById('locationsTabSearch').value.trim().toLowerCase();
       const map = new Map();
-      tasks.forEach(t => {
+      tasks.filter(t => !t.isSection).forEach(t => {
         const loc = (t.location || 'Unspecified').trim();
         if (!map.has(loc)) map.set(loc, { total: 0, open: 0, done: 0 });
         const entry = map.get(loc);
@@ -590,7 +612,7 @@
 
       const adminBody = document.getElementById('adminTaskList');
       const adminEmpty = document.getElementById('adminTasksEmpty');
-      const sorted = getSortedTasks();
+      const sorted = getSortedTasks().filter(t => !t.isSection);
       adminBody.innerHTML = '';
       adminEmpty.classList.toggle('hidden', sorted.length > 0);
       sorted.forEach(task => {
