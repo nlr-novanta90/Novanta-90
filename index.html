@@ -126,7 +126,7 @@
     .task-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
     .list-head, .task-row {
       display: grid;
-      grid-template-columns: 24px minmax(0, 1.5fr) minmax(0, 1fr) 82px minmax(0, 1fr) minmax(0, 1.35fr);
+      grid-template-columns: 24px minmax(0, 1.5fr) minmax(0, 1fr) 82px minmax(0, 1fr) minmax(0, 1.15fr);
       align-items: center; gap: 10px; width: 100%;
     }
     .list-head > *, .task-row > * { min-width: 0; }
@@ -154,7 +154,7 @@
     .prio-Low { background: var(--low-bg); color: var(--low-text); }
 
     .assign-input { width: 100%; padding: 5px 8px; font-size: 0.82rem; border-radius: 8px; background: rgba(255, 255, 255, 0.92); }
-    .row-timestamps { font-size: 0.72rem; line-height: 1.35; color: var(--muted); text-align: left; white-space: normal; overflow-wrap: anywhere; }
+    .row-timestamps { font-size: 0.72rem; line-height: 1.35; color: var(--muted); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .task-row.done .row-timestamps { color: var(--done-text); }
 
     @media (max-width: 960px) {
@@ -165,7 +165,7 @@
         gap: 6px 8px;
       }
       .task-check { grid-area: check; } .task-title { grid-area: title; } .task-prio { grid-area: prio; }
-      .task-loc { grid-area: loc; } .task-assign { grid-area: assign; } .row-timestamps { grid-area: time; text-align: left; }
+      .task-loc { grid-area: loc; } .task-assign { grid-area: assign; } .row-timestamps { grid-area: time; text-align: left; white-space: normal; }
     }
 
     .locations-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
@@ -345,6 +345,16 @@
       return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(SHEET_API_URL.trim());
     }
 
+    function shortDate(val) {
+      if (!val) return '—';
+      const s = String(val).trim();
+      const d = new Date(s);
+      if (!isNaN(d.getTime()) && /GMT|CET|CEST|Midden-Europese|standaardtijd|zomertijd/i.test(s)) {
+        return d.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      }
+      return s.replace(/\s*\(?GMT[+-]\d{4}.*$/i, '').trim() || '—';
+    }
+
     function showBanner(msg) {
       const el = document.getElementById('errorBanner');
       if (!el) return;
@@ -387,7 +397,6 @@
     async function pullFromSheet() {
       if (!hasSheetApi()) {
         setSyncBadge('Local only');
-        showBanner('Sheet sync is not active yet: fill in SHEET_API_URL in index.html with your Google Apps Script /exec URL.');
         return;
       }
       if (isEditingInput) return;
@@ -509,7 +518,7 @@
           <div class="task-loc"><span class="location-pill">📍 ${escapeHtml(task.location || 'Unspecified')}</span></div>
           <div class="task-prio"><span class="badge prio-${prio}">${prio}</span></div>
           <div class="task-assign"><input type="text" class="assign-input" value="${escapeHtml(task.assignee)}" placeholder="Assign..." onchange="updateAssign(${task.id}, this.value)" /></div>
-          <div class="row-timestamps"><div>Added: ${escapeHtml(task.createdAt || '—')}</div><div>Completed: ${task.done ? escapeHtml(task.completedAt || '—') : 'Open'}</div></div>
+          <div class="row-timestamps"><div>Added: ${escapeHtml(shortDate(task.createdAt))}</div><div>Completed: ${task.done ? escapeHtml(shortDate(task.completedAt)) : 'Open'}</div></div>
         `;
         list.appendChild(row);
       });
@@ -576,7 +585,7 @@
           <td><input type="text" class="inline-input" value="${escapeHtml(task.location || '')}" onchange="updateTaskField(${task.id}, 'location', this.value)" /></td>
           <td><select class="inline-select" onchange="updateTaskField(${task.id}, 'priority', this.value)"><option value="High" ${task.priority === 'High' ? 'selected' : ''}>High</option><option value="Medium" ${task.priority === 'Medium' ? 'selected' : ''}>Medium</option><option value="Low" ${task.priority === 'Low' ? 'selected' : ''}>Low</option></select></td>
           <td><input type="text" class="inline-input" value="${escapeHtml(task.assignee)}" onchange="updateAssign(${task.id}, this.value)" /></td>
-          <td class="muted" style="font-size: 0.76rem; white-space: nowrap;"><div>Added: ${escapeHtml(task.createdAt || '—')}</div><div>Completed: ${task.done ? escapeHtml(task.completedAt || '—') : '—'}</div></td>
+          <td class="muted" style="font-size: 0.76rem; white-space: nowrap;"><div>Added: ${escapeHtml(shortDate(task.createdAt))}</div><div>Completed: ${task.done ? escapeHtml(shortDate(task.completedAt)) : '—'}</div></td>
           <td><button type="button" class="btn-delete" onclick="deleteTask(${task.id})">Delete</button></td>
         `;
         adminBody.appendChild(tr);
