@@ -22,6 +22,8 @@
       --high-text: #991b1b;
       --med-bg: rgba(254, 243, 199, 0.95);
       --med-text: #92400e;
+      --neutral-bg: rgba(226, 232, 240, 0.95);
+      --neutral-text: #334155;
       --low-bg: rgba(220, 252, 231, 0.95);
       --low-text: #166534;
       --danger: #b91c1c;
@@ -126,7 +128,7 @@
     .task-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
     .list-head, .task-row {
       display: grid;
-      grid-template-columns: 24px minmax(0, 1.5fr) minmax(0, 1fr) 82px minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-columns: 24px minmax(0, 1.5fr) minmax(0, 1fr) 92px minmax(0, 1fr) minmax(0, 1.15fr);
       align-items: center; gap: 10px; width: 100%;
     }
     .list-head > *, .task-row > * { min-width: 0; }
@@ -151,6 +153,7 @@
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; text-align: center; width: fit-content; }
     .prio-High { background: var(--high-bg); color: var(--high-text); }
     .prio-Medium { background: var(--med-bg); color: var(--med-text); }
+    .prio-Neutral { background: var(--neutral-bg); color: var(--neutral-text); }
     .prio-Low { background: var(--low-bg); color: var(--low-text); }
 
     .assign-input { width: 100%; padding: 5px 8px; font-size: 0.82rem; border-radius: 8px; background: rgba(255, 255, 255, 0.92); }
@@ -224,7 +227,7 @@
           </select>
         </div>
         <div class="mini-stats">
-          <span class="mini-stat" id="syncStatusStat">Local only</span>
+          <span class="mini-stat" id="syncStatusStat">Waiting for sheet</span>
           <span class="mini-stat" id="totalTasksStat">0 tasks</span>
           <span class="mini-stat high" id="highPrioStat">0 high priority</span>
         </div>
@@ -254,10 +257,11 @@
       <p class="muted" style="margin-top: 0;">Submit a task idea including the location. "Suggested by" records who submitted it, not who is assigned to do it.</p>
       <form id="suggestionForm" class="suggest-form">
         <input type="text" id="sugTitle" placeholder="Which task do you suggest?" required />
-        <input type="text" id="sugLocation" list="locationSuggestions" placeholder="Location (e.g. Il Casale)" required />
+        <input type="text" id="sugLocation" list="locationSuggestions" placeholder="Location (e.g. Landscaping)" required />
         <select id="sugPriority">
           <option value="High">Priority: High</option>
-          <option value="Medium" selected>Priority: Medium</option>
+          <option value="Medium">Priority: Medium</option>
+          <option value="Neutral" selected>Priority: Neutral</option>
           <option value="Low">Priority: Low</option>
         </select>
         <input type="text" id="sugBy" placeholder="Suggested by (your name)" required />
@@ -282,7 +286,6 @@
           <div class="toolbar">
             <h2 style="margin: 0;">Add New Task</h2>
             <div class="actions">
-              <button type="button" class="btn-delete" id="resetDataBtn">Reset Demo Data</button>
               <button type="button" class="btn-secondary" id="lockAdminBtn">Lock Admin</button>
             </div>
           </div>
@@ -291,7 +294,8 @@
             <input type="text" id="adminTaskLocation" list="locationSuggestions" placeholder="Location" required />
             <select id="adminTaskPriority">
               <option value="High">Priority: High</option>
-              <option value="Medium" selected>Priority: Medium</option>
+              <option value="Medium">Priority: Medium</option>
+              <option value="Neutral" selected>Priority: Neutral</option>
               <option value="Low">Priority: Low</option>
             </select>
             <input type="text" id="adminTaskAssign" placeholder="Assign to (optional)" />
@@ -327,19 +331,23 @@
   </div>
 
   <script>
-    const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxrTvMbs61Rgo6XhpimF8d4iB3eVdt8S4CYBbC1caod1hsQpNbCBnkNXaBMNpL-h2qX/exec';
+    const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyEU65z7t1Jo7AIozXVCZSfTS6IAm6j8fDwRobbqwZnPN8h8raP191RtdKrVyNcpQ2T/exec';
 
     const ADMIN_PASSWORD = 'NLRE90';
-    const TASKS_KEY = 'novanta90_worklist_tasks_v1';
-    const SUGGESTIONS_KEY = 'novanta90_worklist_suggestions_v1';
+    const TASKS_KEY = 'novanta90_worklist_tasks_v2';
+    const SUGGESTIONS_KEY = 'novanta90_worklist_suggestions_v2';
     const ADMIN_AUTH_KEY = 'novanta90_worklist_admin_auth_v1';
-    const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
+    const PRIORITIES = ['High', 'Medium', 'Neutral', 'Low'];
+    const PRIORITY_RANK = { High: 0, Medium: 1, Neutral: 2, Low: 3 };
 
-    const DEFAULT_TASKS = [
-      { id: 1, title: 'Inspect roof drainage & shutters', location: 'Castello di Gello', priority: 'High', assignee: 'Marco', done: false, createdAt: '18 Dec 2026, 09:15', completedAt: null },
-      { id: 2, title: 'Prepare terrace staging photos', location: 'Il Casale', priority: 'Medium', assignee: 'Elena', done: false, createdAt: '18 Dec 2026, 10:40', completedAt: null },
-      { id: 3, title: 'Verify boundary survey documents', location: 'The Orchard', priority: 'Low', assignee: 'Luca', done: true, createdAt: '16 Dec 2026, 14:05', completedAt: '17 Dec 2026, 16:30' }
-    ];
+    function normalizePriority(val) {
+      const s = String(val || '').trim().toLowerCase();
+      if (s === 'high') return 'High';
+      if (s === 'medium') return 'Medium';
+      if (s === 'neutral') return 'Neutral';
+      if (s === 'low') return 'Low';
+      return 'Neutral';
+    }
 
     function hasSheetApi() {
       return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(SHEET_API_URL.trim());
@@ -375,7 +383,7 @@
       return new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     }
 
-    let tasks = safeReadJson(TASKS_KEY, DEFAULT_TASKS);
+    let tasks = safeReadJson(TASKS_KEY, []);
     let suggestions = safeReadJson(SUGGESTIONS_KEY, []);
     let adminPasswordCache = '';
     let isEditingInput = false;
@@ -396,7 +404,8 @@
 
     async function pullFromSheet() {
       if (!hasSheetApi()) {
-        setSyncBadge('Local only');
+        setSyncBadge('Set /exec URL');
+        showBanner('Vul eerst je nieuwe /exec-URL in bij SHEET_API_URL in index.html.');
         return;
       }
       if (isEditingInput) return;
@@ -459,7 +468,7 @@
     function getSortedTasks() {
       return tasks.slice().sort((a, b) => {
         if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
-        const pDiff = (PRIORITY_RANK[a.priority] ?? 9) - (PRIORITY_RANK[b.priority] ?? 9);
+        const pDiff = (PRIORITY_RANK[normalizePriority(a.priority)] ?? 9) - (PRIORITY_RANK[normalizePriority(b.priority)] ?? 9);
         return pDiff !== 0 ? pDiff : (b.id || 0) - (a.id || 0);
       });
     }
@@ -484,7 +493,7 @@
 
     function renderStats() {
       const total = tasks.length;
-      const highOpen = tasks.filter(t => t.priority === 'High' && !t.done).length;
+      const highOpen = tasks.filter(t => normalizePriority(t.priority) === 'High' && !t.done).length;
       document.getElementById('totalTasksStat').textContent = `${total} ${total === 1 ? 'task' : 'tasks'}`;
       document.getElementById('highPrioStat').textContent = `${highOpen} high priority`;
     }
@@ -500,7 +509,10 @@
         const loc = (task.location || '').toLowerCase();
         if (locQuery && !loc.includes(locQuery)) return false;
         if (!query) return true;
-        return (task.title || '').toLowerCase().includes(query) || loc.includes(query) || (task.priority || '').toLowerCase().includes(query) || (task.assignee || '').toLowerCase().includes(query);
+        return (task.title || '').toLowerCase().includes(query)
+          || loc.includes(query)
+          || normalizePriority(task.priority).toLowerCase().includes(query)
+          || (task.assignee || '').toLowerCase().includes(query);
       });
 
       const list = document.getElementById('publicTaskList');
@@ -511,7 +523,7 @@
       filtered.forEach(task => {
         const row = document.createElement('div');
         row.className = `task-row${task.done ? ' done' : ''}`;
-        const prio = escapeHtml(task.priority || 'Medium');
+        const prio = normalizePriority(task.priority);
         row.innerHTML = `
           <div class="task-check"><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" aria-label="Mark task done" /></div>
           <div class="task-title">${escapeHtml(task.title)}</div>
@@ -549,6 +561,11 @@
       });
     }
 
+    function priorityOptionsHtml(current) {
+      const norm = normalizePriority(current);
+      return PRIORITIES.map(p => `<option value="${p}" ${norm === p ? 'selected' : ''}>${p}</option>`).join('');
+    }
+
     function renderAdminState() {
       document.getElementById('adminLoginCard').classList.toggle('hidden', isAdminUnlocked);
       document.getElementById('adminContent').classList.toggle('hidden', !isAdminUnlocked);
@@ -563,7 +580,7 @@
         tr.innerHTML = `
           <td><input type="text" class="inline-input" id="sug-title-${sug.id}" value="${escapeHtml(sug.title)}" /></td>
           <td><input type="text" class="inline-input" id="sug-loc-${sug.id}" value="${escapeHtml(sug.location || '')}" /></td>
-          <td><select class="inline-select" id="sug-prio-${sug.id}"><option value="High" ${sug.priority === 'High' ? 'selected' : ''}>High</option><option value="Medium" ${sug.priority === 'Medium' ? 'selected' : ''}>Medium</option><option value="Low" ${sug.priority === 'Low' ? 'selected' : ''}>Low</option></select></td>
+          <td><select class="inline-select" id="sug-prio-${sug.id}">${priorityOptionsHtml(sug.priority)}</select></td>
           <td>${escapeHtml(sug.suggestedBy)}</td>
           <td><input type="text" class="inline-input" id="sug-assign-${sug.id}" placeholder="Optional" /></td>
           <td><div class="actions"><button type="button" class="btn-approve" onclick="approveSuggestion(${sug.id})">Approve</button><button type="button" class="btn-delete" onclick="rejectSuggestion(${sug.id})">Reject</button></div></td>
@@ -583,7 +600,7 @@
           <td><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" /></td>
           <td><input type="text" class="inline-input" value="${escapeHtml(task.title)}" onchange="updateTaskField(${task.id}, 'title', this.value)" /></td>
           <td><input type="text" class="inline-input" value="${escapeHtml(task.location || '')}" onchange="updateTaskField(${task.id}, 'location', this.value)" /></td>
-          <td><select class="inline-select" onchange="updateTaskField(${task.id}, 'priority', this.value)"><option value="High" ${task.priority === 'High' ? 'selected' : ''}>High</option><option value="Medium" ${task.priority === 'Medium' ? 'selected' : ''}>Medium</option><option value="Low" ${task.priority === 'Low' ? 'selected' : ''}>Low</option></select></td>
+          <td><select class="inline-select" onchange="updateTaskField(${task.id}, 'priority', this.value)">${priorityOptionsHtml(task.priority)}</select></td>
           <td><input type="text" class="inline-input" value="${escapeHtml(task.assignee)}" onchange="updateAssign(${task.id}, this.value)" /></td>
           <td class="muted" style="font-size: 0.76rem; white-space: nowrap;"><div>Added: ${escapeHtml(shortDate(task.createdAt))}</div><div>Completed: ${task.done ? escapeHtml(shortDate(task.completedAt)) : '—'}</div></td>
           <td><button type="button" class="btn-delete" onclick="deleteTask(${task.id})">Delete</button></td>
@@ -608,7 +625,7 @@
       e.preventDefault();
       const title = document.getElementById('sugTitle').value.trim();
       const location = document.getElementById('sugLocation').value.trim();
-      const priority = document.getElementById('sugPriority').value;
+      const priority = normalizePriority(document.getElementById('sugPriority').value);
       const suggestedBy = document.getElementById('sugBy').value.trim();
       if (!title || !location || !suggestedBy) return;
       suggestions.unshift({ id: Date.now(), title, location, priority, suggestedBy });
@@ -641,17 +658,11 @@
       renderAdminState();
     });
 
-    document.getElementById('resetDataBtn').addEventListener('click', () => {
-      tasks = DEFAULT_TASKS.slice();
-      suggestions = [];
-      pushAction({ action: 'resetDemo' });
-    });
-
     document.getElementById('adminAddForm').addEventListener('submit', e => {
       e.preventDefault();
       const title = document.getElementById('adminTaskTitle').value.trim();
       const location = document.getElementById('adminTaskLocation').value.trim();
-      const priority = document.getElementById('adminTaskPriority').value;
+      const priority = normalizePriority(document.getElementById('adminTaskPriority').value);
       const assignee = document.getElementById('adminTaskAssign').value.trim();
       if (!title || !location) return;
       tasks.unshift({ id: Date.now(), title, location, priority, assignee, done: false, createdAt: nowStamp(), completedAt: null });
@@ -660,7 +671,7 @@
     });
 
     function updateTaskField(id, field, value) {
-      const nextVal = field === 'priority' ? value : value.trim();
+      const nextVal = field === 'priority' ? normalizePriority(value) : value.trim();
       tasks = tasks.map(t => t.id === id ? Object.assign({}, t, { [field]: nextVal }) : t);
       pushAction({ action: 'updateTask', id, field, value: nextVal });
     }
@@ -675,7 +686,7 @@
       if (!sug) return;
       const title = document.getElementById(`sug-title-${id}`).value.trim() || sug.title;
       const location = document.getElementById(`sug-loc-${id}`).value.trim() || sug.location || 'Unspecified';
-      const priority = document.getElementById(`sug-prio-${id}`).value;
+      const priority = normalizePriority(document.getElementById(`sug-prio-${id}`).value);
       const assignee = document.getElementById(`sug-assign-${id}`).value.trim();
       tasks.unshift({ id: Date.now(), title, location, priority, assignee, done: false, createdAt: nowStamp(), completedAt: null });
       suggestions = suggestions.filter(s => s.id !== id);
