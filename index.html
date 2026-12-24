@@ -143,8 +143,9 @@
     .task-row.done { background: var(--done-bg); border-color: var(--done-border); }
     .task-row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: #15803d; cursor: pointer; }
     .task-title { font-weight: 650; font-size: 0.91rem; line-height: 1.25; overflow-wrap: anywhere; }
-    .task-extra { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .task-extra { display: block; font-size: 0.73rem; font-weight: 500; color: var(--muted); margin-top: 2px; line-height: 1.2; text-decoration: none; }
     .task-row.done .task-title { text-decoration: line-through; color: var(--done-text); }
+    .task-row.done .task-extra { text-decoration: none; color: var(--done-text); opacity: 0.85; }
 
     .section-row {
       padding: 8px 14px; border-radius: 11px;
@@ -538,14 +539,16 @@
         if (task.isSection) {
           const sec = document.createElement('div');
           sec.className = 'section-row';
-          sec.textContent = `${task.location || ''} — ${task.extra || task.title}`;
+          const secLabel = String(task.extra || task.title || '').trim();
+          sec.textContent = secLabel ? `${task.location || ''} — ${secLabel}` : (task.location || '');
           list.appendChild(sec);
           return;
         }
         const row = document.createElement('div');
         row.className = `task-row${task.done ? ' done' : ''}`;
         const prio = normalizePriority(task.priority);
-        const extraHtml = task.extra ? `<span class="task-extra">${escapeHtml(task.extra)}</span>` : '';
+        const extraText = String(task.extra || '').trim();
+        const extraHtml = extraText ? `<span class="task-extra">${escapeHtml(extraText)}</span>` : '';
         row.innerHTML = `
           <div class="task-check"><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" aria-label="Mark task done" /></div>
           <div class="task-title">${escapeHtml(task.title)}${extraHtml}</div>
