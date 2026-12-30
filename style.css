@@ -31,7 +31,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  padding: 36px 34px 64px;
+  padding: 32px 28px 56px;
   background-color: #e7e1d6;
   overflow-x: hidden;
 }
@@ -196,7 +196,7 @@ tr.done-row { background: var(--done-bg); }
 .empty { text-align: center; color: var(--muted); padding: 20px 0; font-size: 0.9rem; }
 .hidden { display: none; }
 
-/* Dennenslinger + klassieke RGB-kerstlampjes langs de rand */
+/* Foto 1 kerstlampjes + subtiele dennentakjes */
 .edge-lights {
   position: fixed;
   inset: 0;
@@ -211,38 +211,43 @@ tr.done-row { background: var(--done-bg); }
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  filter: drop-shadow(0 3px 6px rgba(15, 28, 21, 0.25));
 }
 
 .xmas-bulb-group {
   transform-box: fill-box;
   transform-origin: center top;
-  animation: xmasSwing var(--swing-dur, 4.4s) ease-in-out var(--delay, 0s) infinite;
+  animation: xmasSway var(--sway-dur, 4s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 
 .xmas-bulb-glass {
-  animation: xmasGlow var(--glow-dur, 2.8s) ease-in-out var(--delay, 0s) infinite;
+  animation: xmasGlow var(--glow-dur, 2.5s) ease-in-out var(--delay, 0s) infinite;
 }
 
 .xmas-star {
   transform-box: fill-box;
   transform-origin: center;
-  animation: xmasStarPop var(--star-dur, 3.2s) ease-in-out var(--delay, 0s) infinite;
+  animation: xmasTwinkleStar var(--star-dur, 3s) ease-in-out var(--delay, 0s) infinite;
 }
 
-@keyframes xmasSwing {
-  0%, 100% { transform: rotate(-5deg); }
-  50% { transform: rotate(5deg); }
+@keyframes xmasSway {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
 }
 
 @keyframes xmasGlow {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
+  0%, 100% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 2px var(--bulb-color)) brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px var(--bulb-color)) brightness(1.4);
+  }
 }
 
-@keyframes xmasStarPop {
-  0%, 100% { opacity: 0.15; transform: scale(0.6); }
-  50% { opacity: 0.95; transform: scale(1.25); }
+@keyframes xmasTwinkleStar {
+  0%, 100% { opacity: 0.1; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.3); }
 }
 
 /* Vuurwerk-vonken bij afvinken */
