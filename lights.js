@@ -2,102 +2,105 @@
   const container = document.getElementById('edgeLights');
   if (!container) return;
 
-  const spacing = 42;
-  const margin = 10;
+  const spacing = 54;
+  const margin = 13;
 
-  const rgbPalette = [
-    { color: '#ff1e42', glow: 'rgba(255, 30, 66, 0.95)' },
-    { color: '#00ff66', glow: 'rgba(0, 255, 102, 0.95)' },
-    { color: '#1e90ff', glow: 'rgba(30, 144, 255, 0.95)' },
-    { color: '#ffe600', glow: 'rgba(255, 230, 0, 0.98)' },
-    { color: '#ff00e5', glow: 'rgba(255, 0, 229, 0.95)' },
-    { color: '#00f5ff', glow: 'rgba(0, 245, 255, 0.95)' }
+  // Rustige RGB-kerstkleuren (geen felle neon-halo's)
+  const softRgb = [
+    { color: '#ffdf9e', glow: 'rgba(255, 214, 130, 0.55)' }, // warm goud
+    { color: '#e85d5d', glow: 'rgba(232, 93, 93, 0.5)' },    // kerstrood
+    { color: '#58b37b', glow: 'rgba(88, 179, 123, 0.5)' },   // dennengroen
+    { color: '#7cb8e8', glow: 'rgba(124, 184, 232, 0.5)' },  // ijsblauw
+    { color: '#f2c166', glow: 'rgba(242, 193, 102, 0.52)' }  // kaarslicht
   ];
 
-  function createBranchSvg(angleDeg) {
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 120 44');
-    svg.classList.add('edge-branch');
-    svg.style.setProperty('--rot', angleDeg + 'deg');
-
-    const stem = document.createElementNS(svgNS, 'path');
-    stem.setAttribute('d', 'M6 26 Q60 18 114 24');
-    stem.setAttribute('stroke', '#3b281c');
-    stem.setAttribute('stroke-width', '3.2');
-    stem.setAttribute('fill', 'none');
-    stem.setAttribute('stroke-linecap', 'round');
-    svg.appendChild(stem);
-
-    const needleCoords = [
-      [20, 24, -48], [32, 22, -55], [46, 21, -45], [60, 21, -52], [74, 21, -44], [88, 22, -50], [100, 23, -42],
-      [24, 26, 48],  [38, 24, 55],  [52, 23, 46],  [66, 23, 52],  [80, 24, 45],  [94, 25, 50]
-    ];
-
-    needleCoords.forEach(([x, y, rot], i) => {
-      const needle = document.createElementNS(svgNS, 'path');
-      needle.setAttribute('d', `M${x} ${y} L${x + 11} ${y - 12} L${x + 3} ${y + 1} Z`);
-      needle.setAttribute('fill', i % 2 === 0 ? '#1f5c39' : '#2f7d4e');
-      needle.setAttribute('transform', `rotate(${rot} ${x} ${y})`);
-      svg.appendChild(needle);
+  function ensureGarlandRails() {
+    ['top', 'bottom', 'left', 'right'].forEach((side) => {
+      const rail = document.createElement('div');
+      rail.className = `garland-rail garland-${side}`;
+      container.appendChild(rail);
     });
-
-    return svg;
   }
 
-  function addNode(x, y, index, edgeAngle) {
-    const branch = createBranchSvg(edgeAngle + (index % 2 === 0 ? 14 : -14));
-    branch.style.left = x + 'px';
-    branch.style.top = y + 'px';
-    container.appendChild(branch);
-
-    const palette = rgbPalette[index % rgbPalette.length];
+  function addBulb(x, y, index) {
+    const palette = softRgb[index % softRgb.length];
     const bulb = document.createElement('span');
     bulb.className = 'edge-bulb';
     bulb.style.left = x + 'px';
     bulb.style.top = y + 'px';
     bulb.style.setProperty('--bulb-color', palette.color);
     bulb.style.setProperty('--bulb-glow', palette.glow);
-    bulb.style.setProperty('--dur', (1.25 + (index % 5) * 0.25) + 's');
-    bulb.style.setProperty('--delay', ((index % 7) * -0.25) + 's');
-    bulb.style.setProperty('--cycle', (6.5 + (index % 4) * 1.4) + 's');
+    bulb.style.setProperty('--dur', (2.8 + (index % 5) * 0.45) + 's');
+    bulb.style.setProperty('--delay', ((index % 7) * -0.55) + 's');
     container.appendChild(bulb);
   }
 
   function buildPerimeter() {
     container.innerHTML = '';
+    ensureGarlandRails();
+
     const w = window.innerWidth;
     const h = window.innerHeight;
     let idx = 0;
 
-    for (let x = margin; x <= w - margin; x += spacing) addNode(x, margin, idx++, 0);
-    for (let y = margin + spacing; y <= h - margin; y += spacing) addNode(w - margin, y, idx++, 90);
-    for (let x = w - margin - spacing; x >= margin; x -= spacing) addNode(x, h - margin, idx++, 180);
-    for (let y = h - margin - spacing; y > margin; y -= spacing) addNode(margin, y, idx++, 270);
+    for (let x = 26; x <= w - 26; x += spacing) addBulb(x, margin, idx++);
+    for (let y = 46; y <= h - 46; y += spacing) addBulb(w - margin, y, idx++);
+    for (let x = w - 26; x >= 26; x -= spacing) addBulb(x, h - margin, idx++);
+    for (let y = h - 46; y > 46; y -= spacing) addBulb(margin, y, idx++);
   }
 
-  let targetX = 0;
-  let targetY = 0;
-  let currentX = 0;
-  let currentY = 0;
-  let driftOffset = 0;
-
-  window.addEventListener('mousemove', (e) => {
-    targetX = (e.clientX / window.innerWidth - 0.5) * 12;
-    targetY = (e.clientY / window.innerHeight - 0.5) * 12;
-  }, { passive: true });
-
-  function animateDrift() {
-    driftOffset += 0.018;
-    currentX += (targetX - currentX) * 0.06;
-    currentY += (targetY - currentY) * 0.06;
-    const swayX = currentX + Math.sin(driftOffset) * 3.5;
-    const swayY = currentY + Math.cos(driftOffset * 0.85) * 3.5;
-    container.style.transform = `translate3d(${swayX.toFixed(2)}px, ${swayY.toFixed(2)}px, 0)`;
-    requestAnimationFrame(animateDrift);
+  // Heel lichte, rustige ademhaling langs de rand
+  let sway = 0;
+  function animateSway() {
+    sway += 0.008;
+    const x = Math.sin(sway) * 1.5;
+    const y = Math.cos(sway * 0.7) * 1.5;
+    container.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    requestAnimationFrame(animateSway);
   }
+
+  // Vuurwerk-burst bij het afvinken van een taak
+  window.triggerTaskFireworks = function triggerTaskFireworks(anchorEl) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let layer = document.getElementById('fireworkLayer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'fireworkLayer';
+      layer.className = 'firework-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+    }
+
+    const rect = anchorEl && anchorEl.getBoundingClientRect
+      ? anchorEl.getBoundingClientRect()
+      : { left: window.innerWidth * 0.5, top: window.innerHeight * 0.4, width: 0, height: 0 };
+
+    const originX = rect.left + rect.width * 0.5;
+    const originY = rect.top + rect.height * 0.5;
+    const colors = ['#ffd166', '#ef476f', '#06d6a0', '#7cb8e8', '#fff3c4'];
+    const count = 24;
+
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+      const dist = 48 + Math.random() * 88;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 14;
+
+      const spark = document.createElement('span');
+      spark.className = 'spark';
+      spark.style.left = originX + 'px';
+      spark.style.top = originY + 'px';
+      spark.style.setProperty('--spark-color', colors[i % colors.length]);
+      spark.style.setProperty('--dx', dx.toFixed(1) + 'px');
+      spark.style.setProperty('--dy', dy.toFixed(1) + 'px');
+      layer.appendChild(spark);
+
+      setTimeout(() => spark.remove(), 840);
+    }
+  };
 
   buildPerimeter();
-  animateDrift();
+  animateSway();
   window.addEventListener('resize', buildPerimeter);
 })();
