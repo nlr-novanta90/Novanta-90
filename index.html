@@ -511,7 +511,7 @@
         setSyncBadge('Sync retry');
         showBanner('Could not save to Google Sheet. Check your Web App URL and deployment permissions.');
       } finally {
-        setTimeout(() => { isSaving = false; }, 1500);
+        setTimeout(() => { isSaving = false; }, 3000);
       }
     }
 
@@ -786,8 +786,14 @@
     }
 
     function deleteTask(id) {
-      tasks = tasks.filter(t => t.id !== id);
-      pushAction({ action: 'deleteTask', id });
+      const taskToDelete = tasks.find(t => String(t.id) === String(id));
+      tasks = tasks.filter(t => String(t.id) !== String(id));
+      pushAction({
+        action: 'deleteTask',
+        id,
+        title: taskToDelete ? taskToDelete.title : '',
+        location: taskToDelete ? taskToDelete.location : ''
+      });
     }
 
     function approveSuggestion(id) {
