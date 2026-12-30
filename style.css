@@ -177,25 +177,24 @@ button { background: var(--sage-dark); color: #fff; border: none; cursor: pointe
 
   .list-head { display: none; }
   .task-row {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
     gap: 8px;
     padding: 12px 14px;
   }
-  .task-row > * { width: 100%; }
-
-  /* Bovenste rij op mobiel: checkbox + prioriteit op één lijn */
-  .task-row { position: relative; }
-  .task-check {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+  .task-row > * { width: 100% !important; max-width: 100% !important; }
+  .task-title,
+  .task-extra,
+  .location-pill {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
   }
   .task-title { font-size: 0.98rem; line-height: 1.35; }
   .task-extra { font-size: 0.82rem; margin-top: 3px; }
-  .location-pill { white-space: normal; overflow: visible; text-overflow: clip; }
   .row-timestamps {
     display: flex;
     flex-wrap: wrap;
