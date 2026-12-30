@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NOVANTA 90 — Worklist Real estate</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <div class="edge-lights" id="edgeLights" aria-hidden="true"></div>
@@ -147,7 +147,7 @@
     <datalist id="locationSuggestions"></datalist>
   </div>
 
-  <script src="lights.js"></script>
+  <script src="lights.js?v=5"></script>
   <script>
     const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbwgucvYe6pmH_Xg8_IUGwQwtNmOVRi-lKEg0eHfHp1GTjrb5OF8smyY1gFsZVqFyzW7/exec';
     const ADMIN_PASSWORD = 'NLRE90';
@@ -375,7 +375,7 @@
         const completedText = task.done ? (task.completedAt ? shortDate(task.completedAt) : 'Done') : 'Open';
 
         row.innerHTML = `
-          <div class="task-check"><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" aria-label="Mark task done" /></div>
+          <div class="task-check"><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id}, this)" aria-label="Mark task done" /></div>
           <div class="task-title">
             ${escapeHtml(task.title)}
             ${extraHtml}
@@ -468,19 +468,32 @@
 
     function renderAll() { syncLocationDatalist(); renderStats(); renderPublicTasks(); renderLocationsTab(); renderAdminState(); }
 
-    function toggleDone(id) {
+    function toggleDone(id, el) {
+      let becameDone = false;
       tasks = tasks.map(t => {
         if (t.id !== id) return t;
         const nextDone = !t.done;
+        if (nextDone) becameDone = true;
         return Object.assign({}, t, { done: nextDone, status: nextDone ? 'finished' : 'in working', completedAt: nextDone ? nowStamp() : null });
       });
+      if (becameDone && typeof window.triggerTaskFireworks === 'function') {
+        window.triggerTaskFireworks(el);
+      }
       pushAction({ action: 'toggleDone', id });
     }
 
     function updateStatus(id, status) {
       const nextStatus = normalizeStatus(status, false);
       const nextDone = nextStatus === 'finished';
-      tasks = tasks.map(t => t.id === id ? Object.assign({}, t, { status: nextStatus, done: nextDone, completedAt: nextDone ? nowStamp() : null }) : t);
+      let becameDone = false;
+      tasks = tasks.map(t => {
+        if (t.id !== id) return t;
+        if (!t.done && nextDone) becameDone = true;
+        return Object.assign({}, t, { status: nextStatus, done: nextDone, completedAt: nextDone ? nowStamp() : null });
+      });
+      if (becameDone && typeof window.triggerTaskFireworks === 'function') {
+        window.triggerTaskFireworks(null);
+      }
       pushAction({ action: 'updateStatus', id, status: nextStatus });
     }
 
