@@ -31,7 +31,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  padding: 24px 20px 56px;
+  padding: 36px 34px 64px;
   background-color: #e7e1d6;
   overflow-x: hidden;
 }
@@ -196,7 +196,7 @@ tr.done-row { background: var(--done-bg); }
 .empty { text-align: center; color: var(--muted); padding: 20px 0; font-size: 0.9rem; }
 .hidden { display: none; }
 
-/* Rustige RGB-kerstslinger + zichtbare naaldtakken */
+/* Dennenslinger + klassieke RGB-kerstlampjes langs de rand */
 .edge-lights {
   position: fixed;
   inset: 0;
@@ -205,65 +205,44 @@ tr.done-row { background: var(--done-bg); }
   overflow: hidden;
 }
 
-.garland-rail {
+.edge-svg {
   position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   pointer-events: none;
-  opacity: 0.92;
-  filter: drop-shadow(0 3px 6px rgba(15, 31, 22, 0.28));
+  filter: drop-shadow(0 3px 6px rgba(15, 28, 21, 0.25));
 }
 
-.garland-top, .garland-bottom {
-  left: -12px;
-  right: -12px;
-  height: 30px;
-  background-repeat: repeat-x;
-  background-size: 76px 30px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='30' viewBox='0 0 76 30'%3E%3Cpath d='M0 10 Q19 20 38 10 T76 10' fill='none' stroke='%23291d14' stroke-width='2.2'/%3E%3Cpath d='M4 11 L14 3 M10 13 L22 22 M18 15 L28 6 M28 16 L38 24 M38 10 L48 2 M46 14 L58 23 M56 16 L67 6 M65 14 L74 22' stroke='%23215236' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M8 12 L16 20 M22 14 L32 4 M42 12 L52 21 M60 13 L71 4' stroke='%23336e4a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+.xmas-bulb-group {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: xmasSwing var(--swing-dur, 4.4s) ease-in-out var(--delay, 0s) infinite;
 }
 
-.garland-top { top: 0; }
-.garland-bottom { bottom: 0; transform: scaleY(-1); }
-
-.garland-left, .garland-right {
-  top: 20px;
-  bottom: 20px;
-  width: 28px;
-  background-repeat: repeat-y;
-  background-size: 28px 76px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='76' viewBox='0 0 28 76'%3E%3Cpath d='M10 0 Q20 19 10 38 T10 76' fill='none' stroke='%23291d14' stroke-width='2.2'/%3E%3Cpath d='M11 4 L3 14 M13 10 L22 22 M15 18 L6 28 M16 28 L24 38 M10 38 L2 48 M14 46 L23 58 M16 56 L6 67 M14 65 L22 74' stroke='%23215236' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M12 8 L20 16 M14 22 L4 32 M12 42 L21 52 M13 60 L4 71' stroke='%23336e4a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+.xmas-bulb-glass {
+  animation: xmasGlow var(--glow-dur, 2.8s) ease-in-out var(--delay, 0s) infinite;
 }
 
-.garland-left { left: 0; }
-.garland-right { right: 0; transform: scaleX(-1); }
-
-.edge-bulb {
-  position: fixed;
-  width: 9px;
-  height: 12px;
-  border-radius: 45% 45% 55% 55%;
-  background: var(--bulb-color, #ffdf9e);
-  box-shadow:
-    0 0 6px 1px var(--bulb-color, #ffdf9e),
-    0 0 14px 3px var(--bulb-glow, rgba(255, 200, 110, 0.55));
-  transform: translate(-50%, -50%);
-  animation: xmasTwinkle var(--dur, 3.2s) ease-in-out var(--delay, 0s) infinite;
+.xmas-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmasStarPop var(--star-dur, 3.2s) ease-in-out var(--delay, 0s) infinite;
 }
 
-.edge-bulb::before {
-  content: "";
-  position: absolute;
-  top: -3px;
-  left: 50%;
-  width: 5px;
-  height: 3px;
-  transform: translateX(-50%);
-  border-radius: 2px;
-  background: #2f3b33;
+@keyframes xmasSwing {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
 }
 
-@keyframes xmasTwinkle {
-  0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.92); }
-  50% { opacity: 0.96; transform: translate(-50%, -50%) scale(1.12); }
+@keyframes xmasGlow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes xmasStarPop {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 0.95; transform: scale(1.25); }
 }
 
 /* Vuurwerk-vonken bij afvinken */
@@ -287,16 +266,10 @@ tr.done-row { background: var(--done-bg); }
 }
 
 @keyframes sparkFly {
-  0% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -60px))) scale(0.15);
-  }
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -60px))) scale(0.15); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .edge-bulb, .spark { animation: none; opacity: 0.8; }
+  .xmas-bulb-group, .xmas-bulb-glass, .xmas-star, .spark { animation: none; }
 }
