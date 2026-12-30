@@ -3,7 +3,15 @@
   if (!container) return;
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const bulbColors = ['#ff3b3b', '#35d05b', '#3b8aff', '#ffd43b', '#d946ef'];
+
+  // Exact de 5 klassieke kleuren van foto 1
+  const bulbColors = [
+    { color: '#ff3131', glow: '#ff3131', name: 'red' },
+    { color: '#ff9015', glow: '#ff9015', name: 'orange' },
+    { color: '#3182ff', glow: '#3182ff', name: 'blue' },
+    { color: '#ffdd1b', glow: '#ffdd1b', name: 'yellow' },
+    { color: '#2ecc51', glow: '#2ecc51', name: 'green' }
+  ];
 
   function el(tag, attrs = {}) {
     const node = document.createElementNS(SVG_NS, tag);
@@ -11,84 +19,82 @@
     return node;
   }
 
-  function addPineClump(parent, cx, cy, angleDeg, scale = 1, seed = 0) {
+  // Kleine subtiele dennentakjes zoals foto 3/4
+  function addPineTwig(parent, cx, cy, angleDeg) {
     const g = el('g', {
-      transform: `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${angleDeg}) scale(${scale.toFixed(2)})`
+      transform: `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${angleDeg}) scale(0.85)`
     });
-
-    // Dichte, gelaagde naaldbundels zoals foto 3 en 4 (donkergroen + zacht grijsgroene punten)
-    const count = 13;
-    for (let i = 0; i < count; i++) {
-      const spread = ((i - (count - 1) / 2) / ((count - 1) / 2)) * 78;
-      const len = 18 + ((i * 7 + seed * 3) % 10);
-      const tone = i % 3 === 0 ? '#688272' : (i % 2 === 0 ? '#2b593f' : '#1e422e');
+    const needleCount = 10;
+    for (let i = 0; i < needleCount; i++) {
+      const spread = ((i - (needleCount - 1) / 2) / ((needleCount - 1) / 2)) * 68;
+      const len = 15 + (i % 3) * 4;
       g.appendChild(el('line', {
         x1: 0,
         y1: 0,
         x2: (Math.sin((spread * Math.PI) / 180) * len).toFixed(1),
         y2: (-Math.cos((spread * Math.PI) / 180) * len).toFixed(1),
-        stroke: tone,
-        'stroke-width': i % 3 === 0 ? '2.4' : '3.1',
+        stroke: i % 2 === 0 ? '#1f4831' : '#336846',
+        'stroke-width': '2.4',
         'stroke-linecap': 'round'
       }));
     }
     parent.appendChild(g);
   }
 
-  function addBulbOnCord(parent, x, y, angleDeg, color, idx) {
+  function addBulbOnCord(parent, x, y, angleDeg, item, idx) {
     const g = el('g', {
       class: 'xmas-bulb-group',
       transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angleDeg})`,
-      style: `--swing-dur:${(3.8 + (idx % 5) * 0.45).toFixed(2)}s; --delay:${((idx % 7) * -0.45).toFixed(2)}s;`
+      style: `--sway-dur:${(3.2 + (idx % 4) * 0.5).toFixed(2)}s; --delay:${((idx % 6) * -0.5).toFixed(2)}s;`
     });
 
-    // Fitting
+    // Donkergroene/zwarte fitting (foto 1)
     g.appendChild(el('rect', {
-      x: -3.2,
+      x: -3.5,
       y: 0,
-      width: 6.4,
-      height: 5.5,
-      rx: 1.2,
-      fill: '#23272a'
+      width: 7,
+      height: 6,
+      rx: 1,
+      fill: '#152119'
     }));
 
-    // Druppelvormig kerstlampje (zoals foto 1 en 2)
+    // Klassieke druppelvorm (foto 1)
     g.appendChild(el('path', {
       class: 'xmas-bulb-glass',
-      d: 'M-3.5 5.2 C-5.8 10.5 -5.4 16.5 0 19.5 C5.4 16.5 5.8 10.5 3.5 5.2 Z',
-      fill: color,
-      style: `--glow-dur:${(2.2 + (idx % 4) * 0.5).toFixed(2)}s;`
+      d: 'M-4 5.5 C-6.2 10.8 -5.5 17.5 0 21 C5.5 17.5 6.2 10.8 4 5.5 Z',
+      fill: item.color,
+      style: `--glow-dur:${(2.0 + (idx % 3) * 0.4).toFixed(2)}s; --delay:${((idx % 5) * -0.4).toFixed(2)}s; --bulb-color:${item.glow};`
     }));
 
-    // Glansstreepje
+    // Glansstreepje aan de zijkant
     g.appendChild(el('ellipse', {
-      cx: -1.6,
-      cy: 11.5,
-      rx: 1.1,
-      ry: 3.3,
-      fill: 'rgba(255,255,255,0.65)'
+      cx: -1.8,
+      cy: 12.5,
+      rx: 1.2,
+      ry: 3.5,
+      fill: 'rgba(255,255,255,0.7)'
     }));
 
     parent.appendChild(g);
 
-    // Af en toe een klein sprankelsterretje naast de lampjes
-    if (idx % 4 === 1) {
+    // Af en toe een klein sprankelsterretje (foto 1)
+    if (idx % 4 === 0) {
       const star = el('path', {
         class: 'xmas-star',
         d: 'M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5 Z',
-        fill: '#fff6d6',
-        transform: `translate(${(x + 8).toFixed(1)}, ${(y + 10).toFixed(1)})`,
-        style: `--star-dur:${(2.8 + (idx % 3) * 0.6).toFixed(2)}s; --delay:${((idx % 5) * -0.5).toFixed(2)}s;`
+        fill: '#ffffff',
+        transform: `translate(${(x + 10).toFixed(1)}, ${(y + 11).toFixed(1)})`,
+        style: `--star-dur:${(2.5 + (idx % 3) * 0.6).toFixed(2)}s; --delay:${((idx % 4) * -0.6).toFixed(2)}s;`
       });
       parent.appendChild(star);
     }
   }
 
-  function buildEdge() {
+  function buildPerimeter() {
     container.innerHTML = '';
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const pad = 16;
+    const pad = 12;
 
     const svg = el('svg', {
       class: 'edge-svg',
@@ -103,51 +109,51 @@
     svg.appendChild(cordLayer);
     svg.appendChild(bulbLayer);
 
-    // Slingerend snoer langs de vier randen
-    const topPath = `M ${pad} ${pad + 4} Q ${w * 0.25} ${pad + 18} ${w * 0.5} ${pad + 3} T ${w - pad} ${pad + 6}`;
-    const rightPath = `M ${w - pad - 4} ${pad + 6} Q ${w - pad - 18} ${h * 0.35} ${w - pad - 3} ${h * 0.68} T ${w - pad - 6} ${h - pad - 4}`;
-    const bottomPath = `M ${w - pad - 6} ${h - pad - 4} Q ${w * 0.72} ${h - pad - 18} ${w * 0.45} ${h - pad - 3} T ${pad} ${h - pad - 6}`;
-    const leftPath = `M ${pad + 4} ${h - pad - 6} Q ${pad + 18} ${h * 0.65} ${pad + 3} ${h * 0.32} T ${pad + 6} ${pad + 4}`;
+    // Subtiele dennentakjes langs de randen en in de hoeken
+    const pineStep = 48;
+    for (let x = 32; x <= w - 32; x += pineStep) {
+      addPineTwig(pineLayer, x, pad + 2, 180);
+      addPineTwig(pineLayer, x, h - pad - 2, 0);
+    }
+    for (let y = 32; y <= h - 32; y += pineStep) {
+      addPineTwig(pineLayer, pad + 2, y, 90);
+      addPineTwig(pineLayer, w - pad - 2, y, -90);
+    }
+
+    // Golvend, doorlopend donker snoer (exact zoals foto 1)
+    const topPath = `M ${pad} ${pad + 2} Q ${w * 0.25} ${pad + 12} ${w * 0.5} ${pad + 1} T ${w - pad} ${pad + 3}`;
+    const rightPath = `M ${w - pad - 3} ${pad + 3} Q ${w - pad - 12} ${h * 0.35} ${w - pad - 1} ${h * 0.68} T ${w - pad - 3} ${h - pad - 3}`;
+    const bottomPath = `M ${w - pad - 3} ${h - pad - 3} Q ${w * 0.72} ${h - pad - 12} ${w * 0.45} ${h - pad - 1} T ${pad} ${h - pad - 3}`;
+    const leftPath = `M ${pad + 3} ${h - pad - 3} Q ${pad + 12} ${h * 0.65} ${pad + 1} ${h * 0.32} T ${pad + 3} ${pad + 2}`;
 
     [topPath, rightPath, bottomPath, leftPath].forEach((d) => {
       cordLayer.appendChild(el('path', {
         d,
         fill: 'none',
-        stroke: '#1e2421',
-        'stroke-width': '2.1',
+        stroke: '#101612',
+        'stroke-width': '2.2',
         'stroke-linecap': 'round'
       }));
     });
 
-    // Dennentakken langs boven, onder, links en rechts
-    const pineStep = 34;
-    let seed = 0;
-    for (let x = 18; x <= w - 18; x += pineStep) {
-      addPineClump(pineLayer, x, 14, 178, 1.05, seed++);
-      addPineClump(pineLayer, x, h - 14, 2, 1.05, seed++);
-    }
-    for (let y = 38; y <= h - 38; y += pineStep) {
-      addPineClump(pineLayer, 14, y, 88, 1.05, seed++);
-      addPineClump(pineLayer, w - 14, y, -88, 1.05, seed++);
-    }
-
-    // Druppellampjes langs alle randen
-    const bulbStep = 44;
+    // Druppellampjes in de 5 kleuren van foto 1
+    const bulbStep = 46;
     let idx = 0;
-    for (let x = 36; x <= w - 36; x += bulbStep) {
-      const waveY = pad + 8 + Math.sin(idx * 1.1) * 5;
+
+    for (let x = 32; x <= w - 32; x += bulbStep) {
+      const waveY = pad + 6 + Math.sin(idx * 1.1) * 4;
       addBulbOnCord(bulbLayer, x, waveY, 0, bulbColors[idx % bulbColors.length], idx++);
     }
-    for (let y = 62; y <= h - 62; y += bulbStep) {
-      const waveX = w - pad - 8 - Math.sin(idx * 1.1) * 5;
+    for (let y = 52; y <= h - 52; y += bulbStep) {
+      const waveX = w - pad - 6 - Math.sin(idx * 1.1) * 4;
       addBulbOnCord(bulbLayer, waveX, y, 90, bulbColors[idx % bulbColors.length], idx++);
     }
-    for (let x = w - 36; x >= 36; x -= bulbStep) {
-      const waveY = h - pad - 8 - Math.sin(idx * 1.1) * 5;
+    for (let x = w - 32; x >= 32; x -= bulbStep) {
+      const waveY = h - pad - 6 - Math.sin(idx * 1.1) * 4;
       addBulbOnCord(bulbLayer, x, waveY, 180, bulbColors[idx % bulbColors.length], idx++);
     }
-    for (let y = h - 62; y > 62; y -= bulbStep) {
-      const waveX = pad + 8 + Math.sin(idx * 1.1) * 5;
+    for (let y = h - 52; y > 52; y -= bulbStep) {
+      const waveX = pad + 6 + Math.sin(idx * 1.1) * 4;
       addBulbOnCord(bulbLayer, waveX, y, 270, bulbColors[idx % bulbColors.length], idx++);
     }
 
@@ -173,7 +179,7 @@
 
     const originX = rect.left + rect.width * 0.5;
     const originY = rect.top + rect.height * 0.5;
-    const colors = ['#ffd43b', '#ff3b3b', '#35d05b', '#3b8aff', '#d946ef'];
+    const colors = ['#ffdd1b', '#ff3131', '#2ecc51', '#3182ff', '#ff9015'];
     const count = 24;
 
     for (let i = 0; i < count; i++) {
@@ -195,6 +201,6 @@
     }
   };
 
-  buildEdge();
-  window.addEventListener('resize', buildEdge);
+  buildPerimeter();
+  window.addEventListener('resize', buildPerimeter);
 })();
