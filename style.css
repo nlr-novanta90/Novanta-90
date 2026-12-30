@@ -22,11 +22,6 @@
   --danger: #b91c1c;
   --shadow-float: 0 12px 30px rgba(20, 28, 24, 0.16), 0 2px 6px rgba(20, 28, 24, 0.08);
   --shadow-hover: 0 16px 36px rgba(20, 28, 24, 0.22), 0 4px 12px rgba(20, 28, 24, 0.1);
-
-  /* Makkelijk aan te passen lampjes-instellingen */
-  --bulb-size: 10px;
-  --bulb-color: #fff3c4;
-  --bulb-glow: rgba(255, 193, 77, 0.6);
 }
 
 * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -201,7 +196,7 @@ tr.done-row { background: var(--done-bg); }
 .empty { text-align: center; color: var(--muted); padding: 20px 0; font-size: 0.9rem; }
 .hidden { display: none; }
 
-/* Bewegende lampjes rond de rand */
+/* Felle RGB-lampjes + naaldtakken rond de rand */
 .edge-lights {
   position: fixed;
   inset: 0;
@@ -209,22 +204,49 @@ tr.done-row { background: var(--done-bg); }
   z-index: 40;
 }
 
-.edge-bulb {
+.edge-branch {
   position: fixed;
-  width: var(--bulb-size);
-  height: var(--bulb-size);
-  border-radius: 999px;
-  background: var(--bulb-color);
-  box-shadow: 0 0 8px 2px var(--bulb-color), 0 0 18px 5px var(--bulb-glow);
-  transform: translate(-50%, -50%);
-  animation: bulbTwinkle var(--dur, 2.4s) ease-in-out var(--delay, 0s) infinite;
+  width: 58px;
+  height: 22px;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  opacity: 0.9;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
 }
 
-@keyframes bulbTwinkle {
-  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.82); }
-  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.22); }
+.edge-bulb {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bulb-color, #ff2a2a);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 8px 3px #ffffff,
+    0 0 18px 7px var(--bulb-color, #ff2a2a),
+    0 0 34px 12px var(--bulb-glow, rgba(255, 42, 42, 0.95));
+  transform: translate(-50%, -50%);
+  animation:
+    rgbPulse var(--dur, 1.9s) ease-in-out var(--delay, 0s) infinite,
+    rgbCycle var(--cycle, 7.5s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes rgbPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.38);
+  }
+}
+
+@keyframes rgbCycle {
+  0%   { filter: hue-rotate(0deg) saturate(1.6) brightness(1.25); }
+  50%  { filter: hue-rotate(180deg) saturate(1.7) brightness(1.35); }
+  100% { filter: hue-rotate(360deg) saturate(1.6) brightness(1.25); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .edge-bulb { animation: none; opacity: 0.85; }
+  .edge-bulb { animation: none; opacity: 1; }
 }
