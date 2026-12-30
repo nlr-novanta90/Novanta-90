@@ -22,6 +22,10 @@
   --danger: #b91c1c;
   --shadow-float: 0 12px 30px rgba(20, 28, 24, 0.16), 0 2px 6px rgba(20, 28, 24, 0.08);
   --shadow-hover: 0 16px 36px rgba(20, 28, 24, 0.22), 0 4px 12px rgba(20, 28, 24, 0.1);
+
+  --bulb-size: 9px;
+  --bulb-color: #fff0bd;
+  --bulb-glow: rgba(245, 196, 94, 0.65);
 }
 
 * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -31,7 +35,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  padding: 32px 28px 56px;
+  padding: 22px 18px 48px;
   background-color: #e7e1d6;
   overflow-x: hidden;
 }
@@ -196,58 +200,36 @@ tr.done-row { background: var(--done-bg); }
 .empty { text-align: center; color: var(--muted); padding: 20px 0; font-size: 0.9rem; }
 .hidden { display: none; }
 
-/* Foto 1 kerstlampjes + subtiele dennentakjes */
+/* Subtiele warme kerstlampjes rondom */
 .edge-lights {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  overflow: hidden;
 }
 
-.edge-svg {
+.edge-bulb {
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
+  width: var(--bulb-size);
+  height: var(--bulb-size);
+  border-radius: 999px;
+  background: var(--bulb-color);
+  box-shadow:
+    0 0 6px 1px var(--bulb-color),
+    0 0 14px 4px var(--bulb-glow);
+  transform: translate(-50%, -50%);
+  animation: bulbTwinkle var(--dur, 2.8s) ease-in-out var(--delay, 0s) infinite;
 }
 
-.xmas-bulb-group {
-  transform-box: fill-box;
-  transform-origin: center top;
-  animation: xmasSway var(--sway-dur, 4s) ease-in-out var(--delay, 0s) infinite alternate;
-}
-
-.xmas-bulb-glass {
-  animation: xmasGlow var(--glow-dur, 2.5s) ease-in-out var(--delay, 0s) infinite;
-}
-
-.xmas-star {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: xmasTwinkleStar var(--star-dur, 3s) ease-in-out var(--delay, 0s) infinite;
-}
-
-@keyframes xmasSway {
-  0% { transform: rotate(-5deg); }
-  100% { transform: rotate(5deg); }
-}
-
-@keyframes xmasGlow {
+@keyframes bulbTwinkle {
   0%, 100% {
-    opacity: 0.6;
-    filter: drop-shadow(0 0 2px var(--bulb-color)) brightness(1);
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.85);
   }
   50% {
-    opacity: 1;
-    filter: drop-shadow(0 0 16px var(--bulb-color)) brightness(1.4);
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.18);
   }
-}
-
-@keyframes xmasTwinkleStar {
-  0%, 100% { opacity: 0.1; transform: scale(0.6); }
-  50% { opacity: 1; transform: scale(1.3); }
 }
 
 /* Vuurwerk-vonken bij afvinken */
@@ -276,5 +258,5 @@ tr.done-row { background: var(--done-bg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xmas-bulb-group, .xmas-bulb-glass, .xmas-star, .spark { animation: none; }
+  .edge-bulb, .spark { animation: none; opacity: 0.85; }
 }
