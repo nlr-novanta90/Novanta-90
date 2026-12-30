@@ -148,29 +148,13 @@
     .task-row.done .task-extra { text-decoration: none; color: var(--done-text); opacity: 0.85; }
 
     .status-select {
-      margin-top: 4px;
-      padding: 2px 6px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--muted);
-      cursor: pointer;
-      width: auto;
-      max-width: 120px;
+      margin-top: 4px; padding: 2px 6px; font-size: 0.7rem; font-weight: 600;
+      border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.85);
+      color: var(--muted); cursor: pointer; width: auto; max-width: 120px;
     }
     .status-select.status-working { background: rgba(254, 243, 199, 0.9); color: #92400e; border-color: rgba(146, 64, 14, 0.25); }
     .status-select.status-finished { background: rgba(220, 252, 231, 0.95); color: #166534; border-color: rgba(22, 101, 52, 0.25); }
     .status-select.status-not-started { background: rgba(241, 245, 249, 0.95); color: #475569; }
-
-    .section-row {
-      padding: 8px 14px; border-radius: 11px;
-      background: rgba(95, 117, 107, 0.16);
-      border-left: 4px solid var(--sage-dark);
-      font-weight: 700; font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase;
-      color: var(--ink);
-    }
 
     .location-pill {
       display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
@@ -361,10 +345,9 @@
 
   <script>
     const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbwgucvYe6pmH_Xg8_IUGwQwtNmOVRi-lKEg0eHfHp1GTjrb5OF8smyY1gFsZVqFyzW7/exec';
-
     const ADMIN_PASSWORD = 'NLRE90';
-    const TASKS_KEY = 'novanta90_worklist_tasks_v8';
-    const SUGGESTIONS_KEY = 'novanta90_worklist_suggestions_v8';
+    const TASKS_KEY = 'novanta90_worklist_tasks_v9';
+    const SUGGESTIONS_KEY = 'novanta90_worklist_suggestions_v9';
     const ADMIN_AUTH_KEY = 'novanta90_worklist_admin_auth_v1';
     const PRIORITIES = ['High', 'Medium', 'Neutral', 'Low'];
     const PRIORITY_RANK = { High: 0, Medium: 1, Neutral: 2, Low: 3 };
@@ -453,11 +436,7 @@
     }
 
     async function pullFromSheet() {
-      if (!hasSheetApi()) {
-        setSyncBadge('Set /exec URL');
-        return;
-      }
-      if (isEditingInput || isSaving) return;
+      if (!hasSheetApi() || isEditingInput || isSaving) return;
       try {
         setSyncBadge('Syncing...');
         const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`, { cache: 'no-store' });
@@ -484,10 +463,7 @@
       isSaving = true;
       saveLocal();
       renderAll();
-      if (!hasSheetApi()) {
-        isSaving = false;
-        return;
-      }
+      if (!hasSheetApi()) { isSaving = false; return; }
       try {
         setSyncBadge('Saving...');
         const res = await fetch(SHEET_API_URL, {
@@ -561,10 +537,7 @@
       const statusFilterVal = document.getElementById('statusFilter').value;
 
       const filtered = getSortedTasks().filter(task => {
-        if (task.isSection) {
-          const loc = (task.location || '').toLowerCase();
-          return !locQuery || loc.includes(locQuery);
-        }
+        if (task.isSection) return !locQuery || (task.location || '').toLowerCase().includes(locQuery);
         const taskStatus = normalizeStatus(task.status, task.done);
         if (statusFilterVal === 'open' && task.done) return false;
         if (statusFilterVal === 'done' && !task.done) return false;
@@ -587,15 +560,6 @@
       empty.classList.toggle('hidden', filtered.filter(t => !t.isSection).length > 0);
 
       filtered.forEach(task => {
-        if (task.isSection) {
-          const sec = document.createElement('div');
-          sec.className = 'section-row';
-          const secLabel = String(task.extra || task.title || '').trim();
-          sec.textContent = secLabel ? `${task.location || ''} — ${secLabel}` : (task.location || '');
-          list.appendChild(sec);
-          return;
-        }
-
         const row = document.createElement('div');
         row.className = `task-row${task.done ? ' done' : ''}`;
         const prio = normalizePriority(task.priority);
@@ -703,11 +667,7 @@
       tasks = tasks.map(t => {
         if (t.id !== id) return t;
         const nextDone = !t.done;
-        return Object.assign({}, t, {
-          done: nextDone,
-          status: nextDone ? 'finished' : 'in working',
-          completedAt: nextDone ? nowStamp() : null
-        });
+        return Object.assign({}, t, { done: nextDone, status: nextDone ? 'finished' : 'in working', completedAt: nextDone ? nowStamp() : null });
       });
       pushAction({ action: 'toggleDone', id });
     }
@@ -715,13 +675,7 @@
     function updateStatus(id, status) {
       const nextStatus = normalizeStatus(status, false);
       const nextDone = nextStatus === 'finished';
-      tasks = tasks.map(t => t.id === id
-        ? Object.assign({}, t, {
-            status: nextStatus,
-            done: nextDone,
-            completedAt: nextDone ? nowStamp() : null
-          })
-        : t);
+      tasks = tasks.map(t => t.id === id ? Object.assign({}, t, { status: nextStatus, done: nextDone, completedAt: nextDone ? nowStamp() : null }) : t);
       pushAction({ action: 'updateStatus', id, status: nextStatus });
     }
 
@@ -737,6 +691,7 @@
       const priority = normalizePriority(document.getElementById('sugPriority').value);
       const suggestedBy = document.getElementById('sugBy').value.trim();
       if (!title || !location || !suggestedBy) return;
+
       suggestions.unshift({ id: Date.now(), title, location, priority, suggestedBy });
       e.target.reset();
       const msg = document.getElementById('sugMessage');
@@ -788,12 +743,7 @@
     function deleteTask(id) {
       const taskToDelete = tasks.find(t => String(t.id) === String(id));
       tasks = tasks.filter(t => String(t.id) !== String(id));
-      pushAction({
-        action: 'deleteTask',
-        id,
-        title: taskToDelete ? taskToDelete.title : '',
-        location: taskToDelete ? taskToDelete.location : ''
-      });
+      pushAction({ action: 'deleteTask', id, title: taskToDelete ? taskToDelete.title : '', location: taskToDelete ? taskToDelete.location : '' });
     }
 
     function approveSuggestion(id) {
