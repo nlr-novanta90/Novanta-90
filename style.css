@@ -1,0 +1,230 @@
+:root {
+  --sage: #8da399;
+  --sage-dark: #5f756b;
+  --sage-soft: rgba(141, 163, 153, 0.24);
+  --ink: #1f2925;
+  --muted: #4f5d57;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --border: rgba(255, 255, 255, 0.78);
+  --line: rgba(31, 41, 37, 0.14);
+  --done-bg: rgba(187, 231, 202, 0.86);
+  --done-border: rgba(22, 163, 74, 0.42);
+  --done-text: #14532d;
+  --high-bg: rgba(254, 226, 226, 0.95);
+  --high-text: #991b1b;
+  --med-bg: rgba(254, 243, 199, 0.95);
+  --med-text: #92400e;
+  --neutral-bg: rgba(226, 232, 240, 0.95);
+  --neutral-text: #334155;
+  --low-bg: rgba(220, 252, 231, 0.95);
+  --low-text: #166534;
+  --danger: #b91c1c;
+  --shadow-float: 0 12px 30px rgba(20, 28, 24, 0.16), 0 2px 6px rgba(20, 28, 24, 0.08);
+  --shadow-hover: 0 16px 36px rgba(20, 28, 24, 0.22), 0 4px 12px rgba(20, 28, 24, 0.1);
+
+  /* Makkelijk aan te passen lampjes-instellingen */
+  --bulb-size: 10px;
+  --bulb-color: #fff3c4;
+  --bulb-glow: rgba(255, 193, 77, 0.6);
+}
+
+* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  padding: 20px 14px 48px;
+  background-color: #e7e1d6;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -24px;
+  z-index: -2;
+  background: url("background.jpg") center / cover no-repeat;
+  filter: blur(7px) saturate(1.04);
+  transform: scale(1.04);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(243, 239, 232, 0.46) 0%, rgba(231, 225, 214, 0.56) 100%);
+  pointer-events: none;
+}
+
+.container { max-width: 1180px; margin: 0 auto; }
+
+.error-banner {
+  background: rgba(254, 226, 226, 0.95);
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  display: none;
+}
+
+.header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 14px; padding: 14px 20px; margin-bottom: 14px; border-radius: 18px;
+  background: var(--glass-strong); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border); box-shadow: var(--shadow-float);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-badge {
+  width: 48px; height: 48px; border-radius: 999px; background: var(--sage); color: #fff;
+  display: grid; place-items: center; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; flex-shrink: 0;
+}
+.brand-title { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1.08; }
+.brand-sub { margin: 2px 0 0; font-size: 0.72rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.tab-btn {
+  background: rgba(255, 255, 255, 0.72); color: var(--ink); border: 1px solid var(--line);
+  padding: 8px 13px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+}
+.tab-btn.active { background: var(--sage-dark); color: #fff; border-color: var(--sage-dark); }
+
+.glass-panel {
+  background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px;
+  box-shadow: var(--shadow-float);
+}
+
+h2 { margin: 0 0 10px; font-size: 1.08rem; }
+.muted { color: var(--muted); font-size: 0.84rem; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.toolbar-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; }
+
+input, select, button {
+  padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9); color: var(--ink); font-size: 0.88rem;
+}
+button { background: var(--sage-dark); color: #fff; border: none; cursor: pointer; font-weight: 600; }
+.btn-secondary { background: rgba(31, 41, 37, 0.14); color: var(--ink); }
+.btn-approve { background: #15803d; padding: 6px 10px; font-size: 0.82rem; }
+.btn-delete { background: rgba(185, 28, 28, 0.14); color: var(--danger); border: 1px solid rgba(185, 28, 28, 0.28); padding: 6px 10px; font-size: 0.82rem; }
+
+.mini-stats { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.mini-stat {
+  background: rgba(255, 255, 255, 0.82); border: 1px solid var(--line);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: var(--muted);
+}
+.mini-stat.high { background: var(--high-bg); color: var(--high-text); border-color: rgba(153, 27, 27, 0.22); }
+
+.task-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.list-head, .task-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1.7fr) minmax(0, 1fr) 92px minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center; gap: 10px; width: 100%;
+}
+.list-head > *, .task-row > * { min-width: 0; }
+.list-head { padding: 0 14px 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+.task-row {
+  padding: 9px 14px; border-radius: 13px; background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 6px 16px rgba(20, 28, 24, 0.1);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.task-row:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.task-row.done { background: var(--done-bg); border-color: var(--done-border); }
+.task-row input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: #15803d; cursor: pointer; }
+.task-title { font-weight: 650; font-size: 0.91rem; line-height: 1.25; overflow-wrap: anywhere; }
+.task-extra { display: block; font-size: 0.74rem; font-weight: 500; color: var(--muted); margin-top: 2px; line-height: 1.2; text-decoration: none; }
+.task-row.done .task-title { text-decoration: line-through; color: var(--done-text); }
+.task-row.done .task-extra { text-decoration: none; color: var(--done-text); opacity: 0.85; }
+
+.status-select {
+  margin-top: 4px; padding: 2px 6px; font-size: 0.7rem; font-weight: 600;
+  border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.85);
+  color: var(--muted); cursor: pointer; width: auto; max-width: 120px;
+}
+.status-select.status-working { background: rgba(254, 243, 199, 0.9); color: #92400e; border-color: rgba(146, 64, 14, 0.25); }
+.status-select.status-finished { background: rgba(220, 252, 231, 0.95); color: #166534; border-color: rgba(22, 101, 52, 0.25); }
+.status-select.status-not-started { background: rgba(241, 245, 249, 0.95); color: #475569; }
+
+.location-pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 600; background: var(--sage-soft); color: var(--sage-dark);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; text-align: center; width: fit-content; }
+.prio-High { background: var(--high-bg); color: var(--high-text); }
+.prio-Medium { background: var(--med-bg); color: var(--med-text); }
+.prio-Neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+.prio-Low { background: var(--low-bg); color: var(--low-text); }
+
+.assign-input { width: 100%; padding: 5px 8px; font-size: 0.82rem; border-radius: 8px; background: rgba(255, 255, 255, 0.92); }
+.row-timestamps { font-size: 0.72rem; line-height: 1.35; color: var(--muted); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.task-row.done .row-timestamps { color: var(--done-text); }
+
+@media (max-width: 960px) {
+  .list-head { display: none; }
+  .task-row {
+    grid-template-columns: 24px 1fr auto;
+    grid-template-areas: "check title prio" "loc loc assign" "time time time";
+    gap: 6px 8px;
+  }
+  .task-check { grid-area: check; } .task-title { grid-area: title; } .task-prio { grid-area: prio; }
+  .task-loc { grid-area: loc; } .task-assign { grid-area: assign; } .row-timestamps { grid-area: time; text-align: left; white-space: normal; }
+}
+
+.locations-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.loc-card { padding: 13px 15px; border-radius: 14px; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(255, 255, 255, 0.92); box-shadow: 0 6px 16px rgba(20, 28, 24, 0.1); cursor: pointer; }
+.loc-name { font-weight: 700; font-size: 0.96rem; margin-bottom: 3px; }
+
+.grid-form, .suggest-form { display: grid; grid-template-columns: 2fr 1.1fr 1fr 1.1fr auto; gap: 8px; }
+@media (max-width: 860px) { .grid-form, .suggest-form { grid-template-columns: 1fr; } }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 720px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+tr.done-row { background: var(--done-bg); }
+.inline-input { width: 100%; max-width: 180px; padding: 5px 8px; font-size: 0.83rem; }
+.inline-select { padding: 5px 8px; font-size: 0.83rem; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.msg { margin-top: 8px; font-size: 0.88rem; font-weight: 600; }
+.error { color: var(--danger); }
+.success { color: #15803d; }
+.empty { text-align: center; color: var(--muted); padding: 20px 0; font-size: 0.9rem; }
+.hidden { display: none; }
+
+/* Bewegende lampjes rond de rand */
+.edge-lights {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.edge-bulb {
+  position: fixed;
+  width: var(--bulb-size);
+  height: var(--bulb-size);
+  border-radius: 999px;
+  background: var(--bulb-color);
+  box-shadow: 0 0 8px 2px var(--bulb-color), 0 0 18px 5px var(--bulb-glow);
+  transform: translate(-50%, -50%);
+  animation: bulbTwinkle var(--dur, 2.4s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes bulbTwinkle {
+  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.82); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.22); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-bulb { animation: none; opacity: 0.85; }
+}
