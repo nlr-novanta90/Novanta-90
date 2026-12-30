@@ -147,6 +147,24 @@
     .task-row.done .task-title { text-decoration: line-through; color: var(--done-text); }
     .task-row.done .task-extra { text-decoration: none; color: var(--done-text); opacity: 0.85; }
 
+    /* Kleine status-dropdown onder de taaknaam */
+    .status-select {
+      margin-top: 4px;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--muted);
+      cursor: pointer;
+      width: auto;
+      max-width: 120px;
+    }
+    .status-select.status-working { background: rgba(254, 243, 199, 0.9); color: #92400e; border-color: rgba(146, 64, 14, 0.25); }
+    .status-select.status-finished { background: rgba(220, 252, 231, 0.95); color: #166534; border-color: rgba(22, 101, 52, 0.25); }
+    .status-select.status-not-started { background: rgba(241, 245, 249, 0.95); color: #475569; }
+
     .section-row {
       padding: 8px 14px; border-radius: 11px;
       background: rgba(95, 117, 107, 0.16);
@@ -232,6 +250,8 @@
           <input type="search" id="locationSearchInput" placeholder="Search by location..." style="min-width: 160px; max-width: 200px;" />
           <select id="statusFilter">
             <option value="all">All tasks</option>
+            <option value="not started">Not started</option>
+            <option value="in working">In working</option>
             <option value="open">Open only</option>
             <option value="done">Completed only</option>
           </select>
@@ -328,7 +348,7 @@
           <h2>Manage All Tasks</h2>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Done</th><th>Task</th><th>Location</th><th>Priority</th><th>Assign</th><th>Timestamps</th><th>Actions</th></tr></thead>
+              <thead><tr><th>Status</th><th>Task</th><th>Location</th><th>Priority</th><th>Assign</th><th>Timestamps</th><th>Actions</th></tr></thead>
               <tbody id="adminTaskList"></tbody>
             </table>
             <div id="adminTasksEmpty" class="empty hidden">No tasks yet.</div>
@@ -344,11 +364,12 @@
     const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxh7V8A1KMqtbclDtQqfJ6tJFDMCVXFZFr85zChJDasUA_AUTbUv1NhcJyYBy3bqKAb/exec';
 
     const ADMIN_PASSWORD = 'NLRE90';
-    const TASKS_KEY = 'novanta90_worklist_tasks_v6';
-    const SUGGESTIONS_KEY = 'novanta90_worklist_suggestions_v6';
+    const TASKS_KEY = 'novanta90_worklist_tasks_v7';
+    const SUGGESTIONS_KEY = 'novanta90_worklist_suggestions_v7';
     const ADMIN_AUTH_KEY = 'novanta90_worklist_admin_auth_v1';
     const PRIORITIES = ['High', 'Medium', 'Neutral', 'Low'];
     const PRIORITY_RANK = { High: 0, Medium: 1, Neutral: 2, Low: 3 };
+    const STATUSES = ['not started', 'in working', 'finished'];
 
     function normalizePriority(val) {
       const s = String(val || '').trim().toLowerCase();
@@ -357,6 +378,25 @@
       if (s === 'neutral') return 'Neutral';
       if (s === 'low') return 'Low';
       return 'Neutral';
+    }
+
+    function normalizeStatus(val, doneFallback) {
+      const s = String(val || '').trim().toLowerCase();
+      if (s === 'finished' || s === 'done' || s === 'completed' || s === 'true') return 'finished';
+      if (s === 'in working' || s === 'working' || s === 'in progress') return 'in working';
+      if (doneFallback) return 'finished';
+      return 'not started';
+    }
+
+    function statusClass(status) {
+      if (status === 'finished') return 'status-finished';
+      if (status === 'in working') return 'status-working';
+      return 'status-not-started';
+    }
+
+    function statusOptionsHtml(current) {
+      const norm = normalizeStatus(current, false);
+      return STATUSES.map(st => `<option value="${st}" ${norm === st ? 'selected' : ''}>${st}</option>`).join('');
     }
 
     function hasSheetApi() {
@@ -511,15 +551,18 @@
     function renderPublicTasks() {
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
       const locQuery = document.getElementById('locationSearchInput').value.trim().toLowerCase();
-      const status = document.getElementById('statusFilter').value;
+      const statusFilterVal = document.getElementById('statusFilter').value;
 
       const filtered = getSortedTasks().filter(task => {
         if (task.isSection) {
           const loc = (task.location || '').toLowerCase();
           return !locQuery || loc.includes(locQuery);
         }
-        if (status === 'open' && task.done) return false;
-        if (status === 'done' && !task.done) return false;
+        const taskStatus = normalizeStatus(task.status, task.done);
+        if (statusFilterVal === 'open' && task.done) return false;
+        if (statusFilterVal === 'done' && !task.done) return false;
+        if (statusFilterVal === 'not started' && taskStatus !== 'not started') return false;
+        if (statusFilterVal === 'in working' && taskStatus !== 'in working') return false;
         const loc = (task.location || '').toLowerCase();
         if (locQuery && !loc.includes(locQuery)) return false;
         if (!query) return true;
@@ -527,6 +570,7 @@
           || (task.extra || '').toLowerCase().includes(query)
           || loc.includes(query)
           || normalizePriority(task.priority).toLowerCase().includes(query)
+          || taskStatus.includes(query)
           || (task.assignee || '').toLowerCase().includes(query);
       });
 
@@ -548,6 +592,7 @@
         const row = document.createElement('div');
         row.className = `task-row${task.done ? ' done' : ''}`;
         const prio = normalizePriority(task.priority);
+        const currentStatus = normalizeStatus(task.status, task.done);
         const extraText = String(task.extra || '').trim();
         const extraHtml = extraText ? `<span class="task-extra">${escapeHtml(extraText)}</span>` : '';
         const addedText = task.createdAt ? shortDate(task.createdAt) : '—';
@@ -555,7 +600,13 @@
 
         row.innerHTML = `
           <div class="task-check"><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" aria-label="Mark task done" /></div>
-          <div class="task-title">${escapeHtml(task.title)}${extraHtml}</div>
+          <div class="task-title">
+            ${escapeHtml(task.title)}
+            ${extraHtml}
+            <select class="status-select ${statusClass(currentStatus)}" onchange="updateStatus(${task.id}, this.value)" aria-label="Task status">
+              ${statusOptionsHtml(currentStatus)}
+            </select>
+          </div>
           <div class="task-loc"><span class="location-pill">📍 ${escapeHtml(task.location || 'Unspecified')}</span></div>
           <div class="task-prio"><span class="badge prio-${prio}">${prio}</span></div>
           <div class="task-assign"><input type="text" class="assign-input" value="${escapeHtml(task.assignee)}" placeholder="Assign..." onchange="updateAssign(${task.id}, this.value)" /></div>
@@ -623,10 +674,11 @@
       adminBody.innerHTML = '';
       adminEmpty.classList.toggle('hidden', sorted.length > 0);
       sorted.forEach(task => {
+        const currentStatus = normalizeStatus(task.status, task.done);
         const tr = document.createElement('tr');
         if (task.done) tr.classList.add('done-row');
         tr.innerHTML = `
-          <td><input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDone(${task.id})" /></td>
+          <td><select class="inline-select" onchange="updateStatus(${task.id}, this.value)">${statusOptionsHtml(currentStatus)}</select></td>
           <td><input type="text" class="inline-input" value="${escapeHtml(task.title)}" onchange="updateTaskField(${task.id}, 'title', this.value)" /></td>
           <td><input type="text" class="inline-input" value="${escapeHtml(task.location || '')}" onchange="updateTaskField(${task.id}, 'location', this.value)" /></td>
           <td><select class="inline-select" onchange="updateTaskField(${task.id}, 'priority', this.value)">${priorityOptionsHtml(task.priority)}</select></td>
@@ -641,8 +693,29 @@
     function renderAll() { syncLocationDatalist(); renderStats(); renderPublicTasks(); renderLocationsTab(); renderAdminState(); }
 
     function toggleDone(id) {
-      tasks = tasks.map(t => t.id === id ? Object.assign({}, t, { done: !t.done, completedAt: !t.done ? nowStamp() : null }) : t);
+      tasks = tasks.map(t => {
+        if (t.id !== id) return t;
+        const nextDone = !t.done;
+        return Object.assign({}, t, {
+          done: nextDone,
+          status: nextDone ? 'finished' : 'in working',
+          completedAt: nextDone ? nowStamp() : null
+        });
+      });
       pushAction({ action: 'toggleDone', id });
+    }
+
+    function updateStatus(id, status) {
+      const nextStatus = normalizeStatus(status, false);
+      const nextDone = nextStatus === 'finished';
+      tasks = tasks.map(t => t.id === id
+        ? Object.assign({}, t, {
+            status: nextStatus,
+            done: nextDone,
+            completedAt: nextDone ? nowStamp() : null
+          })
+        : t);
+      pushAction({ action: 'updateStatus', id, status: nextStatus });
     }
 
     function updateAssign(id, value) {
@@ -694,7 +767,7 @@
       const priority = normalizePriority(document.getElementById('adminTaskPriority').value);
       const assignee = document.getElementById('adminTaskAssign').value.trim();
       if (!title || !location) return;
-      tasks.unshift({ id: Date.now(), title, location, priority, assignee, done: false, createdAt: nowStamp(), completedAt: null });
+      tasks.unshift({ id: Date.now(), title, location, priority, assignee, done: false, status: 'not started', createdAt: nowStamp(), completedAt: null });
       e.target.reset();
       pushAction({ action: 'addTask', title, location, priority, assignee });
     });
@@ -717,7 +790,7 @@
       const location = document.getElementById(`sug-loc-${id}`).value.trim() || sug.location || 'Unspecified';
       const priority = normalizePriority(document.getElementById(`sug-prio-${id}`).value);
       const assignee = document.getElementById(`sug-assign-${id}`).value.trim();
-      tasks.unshift({ id: Date.now(), title, location, priority, assignee, done: false, createdAt: nowStamp(), completedAt: null });
+      tasks.unshift({ id: Date.now(), title, location, priority, assignee, done: false, status: 'not started', createdAt: nowStamp(), completedAt: null });
       suggestions = suggestions.filter(s => s.id !== id);
       pushAction({ action: 'approveSuggestion', id, title, location, priority, assignee });
     }
