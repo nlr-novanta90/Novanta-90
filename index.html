@@ -147,7 +147,6 @@
     .task-row.done .task-title { text-decoration: line-through; color: var(--done-text); }
     .task-row.done .task-extra { text-decoration: none; color: var(--done-text); opacity: 0.85; }
 
-    /* Kleine status-dropdown onder de taaknaam */
     .status-select {
       margin-top: 4px;
       padding: 2px 6px;
@@ -437,6 +436,7 @@
     let suggestions = safeReadJson(SUGGESTIONS_KEY, []);
     let adminPasswordCache = '';
     let isEditingInput = false;
+    let isSaving = false;
     let isAdminUnlocked = false;
     try { isAdminUnlocked = sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true'; } catch {}
 
@@ -457,12 +457,13 @@
         setSyncBadge('Set /exec URL');
         return;
       }
-      if (isEditingInput) return;
+      if (isEditingInput || isSaving) return;
       try {
         setSyncBadge('Syncing...');
         const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         if (data && data.ok) {
+          if (isSaving) return;
           tasks = Array.isArray(data.tasks) ? data.tasks : [];
           suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
           saveLocal();
@@ -480,9 +481,13 @@
     }
 
     async function pushAction(payload) {
+      isSaving = true;
       saveLocal();
       renderAll();
-      if (!hasSheetApi()) return;
+      if (!hasSheetApi()) {
+        isSaving = false;
+        return;
+      }
       try {
         setSyncBadge('Saving...');
         const res = await fetch(SHEET_API_URL, {
@@ -505,6 +510,8 @@
       } catch {
         setSyncBadge('Sync retry');
         showBanner('Could not save to Google Sheet. Check your Web App URL and deployment permissions.');
+      } finally {
+        setTimeout(() => { isSaving = false; }, 1500);
       }
     }
 
